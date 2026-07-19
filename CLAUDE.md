@@ -1,6 +1,8 @@
+@AGENTS.md
+
 # CLAUDE.md — Briefbox repo conventions
 
-Read SPEC.md first. This file is about *how* we work in this repo.
+Read SPEC.md first. This file is about _how_ we work in this repo.
 
 ## Roles
 

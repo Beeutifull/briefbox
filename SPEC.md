@@ -20,37 +20,40 @@ them into a clean brief, the freelancer manages everything from a dashboard.
 **Exactly 3 features. Nothing beyond them.**
 
 ### F1 — Public intake form
+
 - Route: `/b/[slug]` (slug belongs to a freelancer/org)
 - No auth for the client submitting
 - Rate limited (Upstash)
 - Zod validation (client + server)
 
 ### F2 — AI brief structuring
+
 - Claude API (Sonnet), server-side only, with timeout + fallback
 - Structured output: scope, deliverables, deadline, budget, open questions, S/M/L estimate
 - UI shows "raw request vs. structured brief" side by side
 
 ### F3 — Dashboard + billing
+
 - Brief statuses: new / negotiating / accepted / rejected
 - Stripe: Checkout, signature-verified + idempotent webhooks, customer portal
 - Plan gating: **Free = 5 briefs/month**, **Pro subscription = unlimited + AI-suggested client reply**
 
 ## Stack (decided — not up for debate)
 
-| Concern | Choice |
-|---|---|
-| Framework | Next.js App Router + TypeScript strict (zero `any`) |
-| Database | Postgres (Neon) + Drizzle |
-| Auth | Better Auth — email+password, Google OAuth, password reset, server-side sessions |
-| Billing | Stripe — Checkout, webhooks (signature verification + idempotency), customer portal |
-| AI | Anthropic API (Sonnet), server-side, timeout + fallback |
-| Email | Resend + React Email (welcome, new brief, password reset) |
-| Errors | Sentry |
-| Tests | Vitest — business logic only (plan gating, webhook handlers) |
-| CI | GitHub Actions (typecheck + lint + test), green from first commit |
-| Deploy | Vercel |
-| Rate limiting | Upstash |
-| UI | Tailwind + shadcn/ui (components vendored in repo), lucide icons, react-hook-form + Zod |
+| Concern       | Choice                                                                                  |
+| ------------- | --------------------------------------------------------------------------------------- |
+| Framework     | Next.js App Router + TypeScript strict (zero `any`)                                     |
+| Database      | Postgres (Neon) + Drizzle                                                               |
+| Auth          | Better Auth — email+password, Google OAuth, password reset, server-side sessions        |
+| Billing       | Stripe — Checkout, webhooks (signature verification + idempotency), customer portal     |
+| AI            | Anthropic API (Sonnet), server-side, timeout + fallback                                 |
+| Email         | Resend + React Email (welcome, new brief, password reset)                               |
+| Errors        | Sentry                                                                                  |
+| Tests         | Vitest — business logic only (plan gating, webhook handlers)                            |
+| CI            | GitHub Actions (typecheck + lint + test), green from first commit                       |
+| Deploy        | Vercel                                                                                  |
+| Rate limiting | Upstash                                                                                 |
+| UI            | Tailwind + shadcn/ui (components vendored in repo), lucide icons, react-hook-form + Zod |
 
 ## Data model
 
@@ -72,8 +75,8 @@ File uploads · teams/multi-user UI · integrations · dark mode · i18n · any 
 
 ## 5-day timeline
 
-| Day | Goal |
-|---|---|
+| Day   | Goal                                                                                                                                                                                                                                |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **1** | Repo init (Next.js, TS strict, strict ESLint, Drizzle, CI from first commit) → schema → Better Auth complete (signup, login, Google, reset, protected middleware) → app shell + empty dashboard → **live URL on Vercel by tonight** |
-| 2–4 | F1 → F2 → F3 (per SPEC-01; each feature: plan → approval → build) |
-| 5 | Polish, seed data, Loom recording pass |
+| 2–4   | F1 → F2 → F3 (per SPEC-01; each feature: plan → approval → build)                                                                                                                                                                   |
+| 5     | Polish, seed data, Loom recording pass                                                                                                                                                                                              |
