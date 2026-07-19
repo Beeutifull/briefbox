@@ -64,7 +64,7 @@ A day is done when its row in the SPEC.md timeline is deployed and verifiable on
 live Vercel URL, CI is green, and `.env.example` matches reality. Day 1 specifically:
 
 - [ ] Next.js + TS strict + strict ESLint scaffold, CI green from first commit
-- [ ] Drizzle schema: users, orgs, memberships, briefs, subscriptions (+ migration applied on Neon)
+- [ ] Drizzle schema: users, orgs, memberships, briefs, subscriptions (+ migration applied on the demo Postgres)
 - [ ] Better Auth: signup, login, Google OAuth, password reset, server sessions, protected middleware
 - [ ] App shell + empty dashboard behind auth
 - [ ] Live URL on Vercel

@@ -43,7 +43,7 @@ them into a clean brief, the freelancer manages everything from a dashboard.
 | Concern       | Choice                                                                                  |
 | ------------- | --------------------------------------------------------------------------------------- |
 | Framework     | Next.js App Router + TypeScript strict (zero `any`)                                     |
-| Database      | Postgres (Neon) + Drizzle                                                               |
+| Database      | Postgres + Drizzle (demo: Coolify on Hetzner; provider-agnostic via `postgres` driver)  |
 | Auth          | Better Auth — email+password, Google OAuth, password reset, server-side sessions        |
 | Billing       | Stripe — Checkout, webhooks (signature verification + idempotency), customer portal     |
 | AI            | Anthropic API (Sonnet), server-side, timeout + fallback                                 |
