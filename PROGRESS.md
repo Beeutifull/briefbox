@@ -2,11 +2,14 @@
 
 ## Trenutno stanje
 
-- Faza: Dan 1 u toku — koraci 0–2 gotovi (repo + CI zelen, scaffold, šema + offline migracija)
-- Sledeće: korak 3 — Better Auth jezgro (email+lozinka, server sesije, zaštita /dashboard),
-  pa korak 4 (Google OAuth + reset), korak 5 (app shell), korak 6 (Vercel deploy, fra1)
+- Faza: Dan 1 u toku — koraci 0–3 gotovi (repo + CI, scaffold, šema, Better Auth jezgro
+  verifikovano protiv lokalnog PG-a: signup/login/session/sign-out/proxy guard)
+- Sledeće: korak 4 (Google OAuth + password reset preko Resend), korak 5 (app shell + shadcn),
+  korak 6 (Vercel deploy, fra1)
 - Otvoreno: Coolify/Hetzner PG connection string (uz PgBouncer) · Google OAuth ključevi ·
   Resend API ključ · Vercel nalog povezan sa repoom · KONTEKST.md obrisati pre javnog repoa
+- Lokalni dev: Docker kontejner `briefbox-test-pg` (PG16, port 55432) dok ne stigne Coolify;
+  .env.local već podešen na njega
 
 ## Istorija sesija
 
