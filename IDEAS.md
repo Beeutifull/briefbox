@@ -1,6 +1,8 @@
-# IDEAS.md — out of scope, out of head
+# IDEAS.md — sve van scope-a (zapiše se, ne radi se)
 
-Anything outside SPEC.md's 3 features lands here as one line. Nothing here gets built
-during the 5-day window. Review after v1 ships — most of it won't survive the review.
+<!-- format: - [datum] ideja — zašto je odložena -->
 
-<!-- format: - [YYYY-MM-DD] idea — why it seemed tempting -->
+- Vibe Check javni skener (inbound alat) — posle prve isporuke
+- Boilerplate/harness kao open-source autoritet (CRISP model) — za 6+ meseci
+- React Native drugi paket — tek ako 10+ razgovora pokaže tražnju
+- US/EU entitet za SaaS naplatu karticama — tek ako se lansira self-serve proizvod

@@ -1,82 +1,77 @@
-# Briefbox — Demo MVP Spec
+# SPEC.md — Briefbox (demo MVP)
 
-> Permanent spec. Changes only by explicit decision of the owner, never by drift.
+## Svrha (NIJE proizvod za tržište)
 
-## Purpose
+1. Dokaz brzine: production SaaS za 5 radnih dana → Loom video za prodaju
+2. Izvor boilerplate-a: generično se posle vadi u template repo
+3. Javni primer kvaliteta: živ URL + repo kao portfolio
 
-Briefbox is a **demo MVP**, not a market product. It exists to do exactly three jobs:
+Rok: 5 radnih dana. Šta god radi uveče 5. dana = v1.
 
-1. **Proof of speed** — source material for a sales Loom video ("production-grade MVP in days, not months").
-2. **Boilerplate source** — the generic parts (auth, billing, emails, db, lib/ai, CI) get extracted into a template repo afterwards.
-3. **Public example of production quality** — a live URL and a readable repo a technical friend of a prospect can inspect.
+## Proizvod
 
-**Deadline: 5 working days.** Whatever works at the end of day 5 is v1.
+AI alat za freelancere: klijenti šalju zahteve kroz javni formular, AI ih
+strukturira u uredan brief, freelancer upravlja iz dashboarda.
 
-## Product
+### F1 — Javni intake formular
 
-AI tool for freelancers: clients submit requests through a public form, AI structures
-them into a clean brief, the freelancer manages everything from a dashboard.
+- Ruta `/b/[slug]` (slug = ime studija korisnika), BEZ auth-a
+- Polja: ime, email, opis posla, rok, budžet (tekst/linkovi, bez upload-a)
+- Zod validacija, Upstash rate limiting, honeypot
+- Posle slanja: potvrda na ekranu + email obaveštenje vlasniku (Resend)
 
-**Exactly 3 features. Nothing beyond them.**
+### F2 — AI strukturiranje briefa
 
-### F1 — Public intake form
+- Claude API (Sonnet), server-side, structured output
+- Izlaz: obim, deliverables, rok, budžet, otvorena pitanja, procena S/M/L
+- UI: prikaz "sirovo vs. strukturirano" jedno pored drugog
+- Timeout + fallback: pad AI poziva ne sme da obori aplikaciju
+- Pro-only: AI predlog odgovora klijentu
 
-- Route: `/b/[slug]` (slug belongs to a freelancer/org)
-- No auth for the client submitting
-- Rate limited (Upstash)
-- Zod validation (client + server)
+### F3 — Dashboard + naplata
 
-### F2 — AI brief structuring
+- Lista briefova: statusi novo / pregovori / prihvaćeno / odbijeno; detalj; arhiva
+- Free plan: 5 briefova mesečno → paywall ekran
+- Pro (Stripe subscription): neograničeno + AI predlog odgovora
+- Stripe: Checkout, customer portal, webhooks (verifikacija potpisa + idempotencija)
 
-- Claude API (Sonnet), server-side only, with timeout + fallback
-- Structured output: scope, deliverables, deadline, budget, open questions, S/M/L estimate
-- UI shows "raw request vs. structured brief" side by side
+### Tokovi koji moraju raditi besprekorno
 
-### F3 — Dashboard + billing
+1. Signup → izbor imena studija → javni link odmah spreman
+2. Klijent: javni link → slanje → mejl vlasniku → brief u dashboardu sa AI strukturom
+3. Upgrade: limit → paywall → Checkout (test mode) → webhook → Pro aktivan
+4. Reset lozinke: pun ciklus preko mejla
 
-- Brief statuses: new / negotiating / accepted / rejected
-- Stripe: Checkout, signature-verified + idempotent webhooks, customer portal
-- Plan gating: **Free = 5 briefs/month**, **Pro subscription = unlimited + AI-suggested client reply**
+## Stack (odlučeno, ne preispituje se)
 
-## Stack (decided — not up for debate)
+Next.js App Router · TypeScript strict (nula `any`) · Postgres + Drizzle
+(demo DB: self-hosted PG na Hetzner/Coolify uz PgBouncer; klijentski projekti: managed)
+· Better Auth (email+lozinka, Google OAuth, reset, server-side sesije)
+· Stripe · Anthropic API server-side · Resend + React Email (welcome, novi brief, reset)
+· Sentry · Vitest (samo biznis logika: gating, webhook handleri)
+· GitHub Actions CI (typecheck+lint+test) · Vercel (region fra1)
+· Upstash rate limiting · Tailwind + shadcn/ui + Origin UI blokovi · lucide
+· react-hook-form + Zod
 
-| Concern       | Choice                                                                                  |
-| ------------- | --------------------------------------------------------------------------------------- |
-| Framework     | Next.js App Router + TypeScript strict (zero `any`)                                     |
-| Database      | Postgres + Drizzle (demo: Coolify on Hetzner; provider-agnostic via `postgres` driver)  |
-| Auth          | Better Auth — email+password, Google OAuth, password reset, server-side sessions        |
-| Billing       | Stripe — Checkout, webhooks (signature verification + idempotency), customer portal     |
-| AI            | Anthropic API (Sonnet), server-side, timeout + fallback                                 |
-| Email         | Resend + React Email (welcome, new brief, password reset)                               |
-| Errors        | Sentry                                                                                  |
-| Tests         | Vitest — business logic only (plan gating, webhook handlers)                            |
-| CI            | GitHub Actions (typecheck + lint + test), green from first commit                       |
-| Deploy        | Vercel                                                                                  |
-| Rate limiting | Upstash                                                                                 |
-| UI            | Tailwind + shadcn/ui (components vendored in repo), lucide icons, react-hook-form + Zod |
+## Van scope-a (ide u IDEAS.md, ne u kod)
 
-## Data model
+Upload fajlova · timovi/multi-user UI · integracije · dark mode · i18n ·
+bilo kakvo skeniranje/analiza koda · sve preko F1–F3
 
-`users`, `orgs`, `memberships`, `briefs`, `subscriptions`.
-Generic tables (users, orgs, memberships, subscriptions) live separately from domain tables (briefs) — see CLAUDE.md structure rules.
+## Šema (minimalna)
 
-## Out of scope (goes to IDEAS.md, never to code)
+users · orgs · memberships (org model u šemi, bez UI) · briefs · subscriptions
 
-File uploads · teams/multi-user UI · integrations · dark mode · i18n · any kind of code scanning.
+## Plan po danima
 
-## Process rules
+- Dan 1: repo init + CI, šema + migracije, Better Auth komplet, app shell, deploy (URL živ)
+- Dan 2: briefs CRUD, javni intake, mejl obaveštenje, onboarding
+- Dan 3: Stripe end-to-end + gating + testovi
+- Dan 4: AI feature + Sentry + error/empty/loading stanja + mobilni prolaz
+- Dan 5: seed, QA svih tokova, README, snimanje Looma
 
-1. Per feature: plan first (spec, edge cases, tests that prove it) → owner approval → implementation.
-2. TDD for business logic. CI green after every step.
-3. Generic (auth/billing/emails/db/lib-ai) and domain (briefs, intake) code never mix in the same files — generic gets extracted to the template repo later.
-4. **Critical modules** — auth flow, Stripe webhooks, plan gating: smallest possible steps, every line gets read by the owner.
-5. Every diff fits a 10-minute review.
-6. Secrets never reach the client; `.env.example` is kept up to date.
+## Definicija gotovog
 
-## 5-day timeline
-
-| Day   | Goal                                                                                                                                                                                                                                |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1** | Repo init (Next.js, TS strict, strict ESLint, Drizzle, CI from first commit) → schema → Better Auth complete (signup, login, Google, reset, protected middleware) → app shell + empty dashboard → **live URL on Vercel by tonight** |
-| 2–4   | F1 → F2 → F3 (per SPEC-01; each feature: plan → approval → build)                                                                                                                                                                   |
-| 5     | Polish, seed data, Loom recording pass                                                                                                                                                                                              |
+Svi tokovi rade na produkcionom URL-u · TS strict nula grešaka · CI zelen ·
+rate limiting aktivan · nijedan ključ na klijentu · seed demo nalog ·
+README za tuđeg CTO-a · Loom 2,5–3 min snimljen
