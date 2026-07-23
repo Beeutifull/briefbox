@@ -2,14 +2,19 @@
 
 ## Trenutno stanje
 
-- Faza: Dan 1 u toku — koraci 0–3 gotovi (repo + CI, scaffold, šema, Better Auth jezgro
-  verifikovano protiv lokalnog PG-a: signup/login/session/sign-out/proxy guard)
-- Sledeće: korak 4 (Google OAuth + password reset preko Resend), korak 5 (app shell + shadcn),
-  korak 6 (Vercel deploy, fra1)
-- Otvoreno: Coolify/Hetzner PG connection string (uz PgBouncer) · Google OAuth ključevi ·
-  Resend API ključ · Vercel nalog povezan sa repoom · KONTEKST.md obrisati pre javnog repoa
-- Lokalni dev: Docker kontejner `briefbox-test-pg` (PG16, port 55432) dok ne stigne Coolify;
-  .env.local već podešen na njega
+- Faza: usvojen „vidljiv proizvod prvo" plan (spec+plan u docs/superpowers/). Inkrement 1
+  „Studio temelj + skelet dashboarda" GOTOV na grani `feat/studio-foundation` (7 commit-ova,
+  sve kapije zelene, whole-branch review: READY WITH NITS) — čeka pregled vlasnika + merge u main.
+- Urađeno u ink. 1: shadcn/lucide app-shell; slugify + resolveUniqueSlug (unit-testirani);
+  createOrgForUser/getOrgForUser (org+membership+free sub, ručno verifikovano na PG-u);
+  onboarding (ime studija → org+slug) + gate; dashboard skelet (empty state + javni share link)
+- Sledeće: ink. 2 (brief detalj/statusi/arhiva/seed) → 3 (javni intake /b/[slug]) →
+  4 (AI strukturiranje, stub) → 5 (gating/paywall) → connect faza (pravi ključevi + deploy + Loom)
+- Otvoreno: shadcn base=`radix/nova` (potvrditi branding); ruta `/b/[slug]` još ne postoji
+  (link 404 do ink. 3); deferred minor tech-debt (TOCTOU slug, try/catch u onboarding action);
+  Coolify/Hetzner PG string · Google OAuth · Resend · Vercel · Anthropic · Stripe · Upstash
+  ostaju za connect fazu; KONTEKST.md obrisati pre javnog repoa
+- Lokalni dev: Docker `briefbox-test-pg` (PG16, port 55432) pokrenut; .env.local podešen
 
 ## Istorija sesija
 
@@ -19,6 +24,14 @@
 - Sledeće: ...
 - Otvoreno: ...
 -->
+
+## [2026-07-23] Sesija 3
+
+- Urađeno: preusmerili strategiju na „vidljiv proizvod prvo" (spec + plan pod docs/superpowers/);
+  subagent-driven izvršen inkrement 1 (6 taskova, TDD na čistoj logici, po review + fix po tasku,
+  whole-branch review READY WITH NITS) na grani `feat/studio-foundation`
+- Sledeće: pregled vlasnika + merge; pa inkrement 2 (brief detalj/statusi/arhiva/seed)
+- Otvoreno: potvrditi shadcn branding (radix/nova); /b/[slug] ruta (ink. 3); deferred nits
 
 ## [2026-07-22] Sesija 2
 
