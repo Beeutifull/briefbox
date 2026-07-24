@@ -16,14 +16,21 @@
   `AI_MODE=stub` default → nula Anthropic tokena tokom review-a demoa; stub izvodi strukturu
   iz unosa; `structureBrief` router (stub radi, live baca do ink.4); .env.example ažuran.
   Merguje se u main sa ink. 1 (25/25 testova zeleno).
-- Sledeće: ink. 2 (brief detalj/statusi/arhiva/seed — seed koristi stubStructuredBrief) →
-  3 (javni intake /b/[slug]) → 4 (AI live wrapper: lib/ai/client.ts + Claude Sonnet, uz stub već gotov) →
-  5 (gating/paywall) → connect faza (pravi ključevi + deploy + Loom);
+- INK. 2 GOTOV (sesija 6, SDD 6 taskova + final-review fix, review clean, 35 testova):
+  archivedAt kolona+migracija; status srpske labele; org-scoped queries/mutacije sa autorizacijom
+  u SQL WHERE (+integracioni testovi); detalj /dashboard/[id] (sirovo vs strukturirano) + status/arhiva
+  akcije; lista linkovi+badge+arhiva toggle; seed reset-safe demo nalog (demo@briefbox.app/demo-briefbox-2026).
+  E2e smoke prošao. Merguje se u main + push.
+- Sledeće: ink. 3 (javni intake /b/[slug]) → 4 (AI live wrapper: lib/ai/client.ts + Claude Sonnet,
+  uz stub već gotov) → 5 (gating/paywall) → connect faza (pravi ključevi + deploy + Loom);
   paralelno: 8-nedeljni instrumentovan GTM plan (audit→fix, nedeljni signali, tačke odluke)
 - Otvoreno: shadcn base=`radix/nova` (potvrditi branding); ruta `/b/[slug]` još ne postoji
-  (link 404 do ink. 3); deferred minor tech-debt (TOCTOU slug, try/catch u onboarding action);
+  (share link 404 do ink. 3); deferred tech-debt: TOCTOU slug, try/catch u onboarding action;
+  ink.2 minor — CI ne testira autorizacionu WHERE granu (skipIf bez .env.local; input-guard SE testira);
+  Button/Badge globalno "use client"; seed orphan edge (suffiksiran slug);
   Coolify/Hetzner PG string · Google OAuth · Resend · Vercel · Anthropic · Stripe · Upstash
   ostaju za connect fazu; KONTEKST.md obrisati pre javnog repoa
+- VAŽNO: repo koristi PNPM (ne npm) — komande su `pnpm ...`; push zahteva aktivan gh nalog Beeutifull
 - Lokalni dev: Docker `briefbox-test-pg` (PG16, port 55432) pokrenut; .env.local podešen
 
 ## Istorija sesija
@@ -34,6 +41,17 @@
 - Sledeće: ...
 - Otvoreno: ...
 -->
+
+## [2026-07-24] Sesija 6
+
+- Urađeno: Ink. 2 (brainstorming → spec → plan → SDD 6 taskova + final-review fix).
+  Brief detalj stranica (sirovo vs strukturirano), promena statusa + arhiva (server akcije,
+  autorizacija u SQL WHERE), lista sa linkovima/badge/arhiva-toggle, reset-safe seed demo naloga.
+  Final review našao blokirajući bug (nevalidan UUID → 500) → popravljen UUID guard-om + CI test.
+  E2e smoke sa demo nalogom prošao. 35/35 testova. Mergovano u main + push.
+- Sledeće: ink. 3 (javni intake /b/[slug]).
+- Otvoreno: CI ne testira autorizacionu WHERE granu (integracioni skipIf bez .env.local);
+  Button/Badge globalno "use client"; seed orphan edge. Repo je PNPM. Demo: demo@briefbox.app.
 
 ## [2026-07-24] Sesija 5
 
