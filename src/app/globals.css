@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -27,9 +27,10 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* Amber accent — used sparingly (hero, active state, lock, key CTA). */
-  --color-accent-amber: var(--accent-amber);
-  --color-accent-amber-foreground: var(--accent-amber-foreground);
+  /* Brand lime — the stacked_ accent. Used sparingly: wordmark cursor,
+     active state, key CTA, labels, links. */
+  --color-accent-lime: var(--accent-lime);
+  --color-accent-lime-foreground: var(--accent-lime-foreground);
 
   /* Semantic status colors (brief statuses + lock). */
   --color-status-new: var(--status-new);
@@ -45,49 +46,49 @@
 }
 
 /*
- * Dark-only demo. `.dark` carries the whole palette; <html> always gets the
- * class. Cool, layered dark neutrals (app < card < elevated) with a single
- * warm amber accent — the "human chaos (warm) → systematic clarity (cool)"
- * concept. Not near-black + acid-green.
+ * Dark-only, on the stacked_ brand: near-black (#050505) base with layered
+ * neutrals (app < card < elevated) and a single lime accent. `.dark` carries
+ * the palette; <html> always gets the class.
  */
 :root,
 .dark {
-  --background: #0b0d10;
-  --foreground: #e6e9ee;
+  --background: #050505;
+  --foreground: #ffffff;
 
-  --card: #14171c;
-  --card-foreground: #e6e9ee;
-  --popover: #1b1f26;
-  --popover-foreground: #e6e9ee;
+  --card: #0d0d0d;
+  --card-foreground: #ffffff;
+  --popover: #141414;
+  --popover-foreground: #ffffff;
 
-  /* Primary = near-white (Vercel-style solid button on dark). */
-  --primary: #edf0f5;
-  --primary-foreground: #0b0d10;
+  /* Primary = near-white neutral solid (Save, Create account). The lime
+     gradient CTA is a separate brand treatment (see .btn-lime). */
+  --primary: #fafafa;
+  --primary-foreground: #050505;
 
-  --secondary: #1b1f26;
-  --secondary-foreground: #e6e9ee;
+  --secondary: #161616;
+  --secondary-foreground: #ffffff;
 
-  --muted: #14171c;
-  --muted-foreground: #8a929e;
+  --muted: #0d0d0d;
+  --muted-foreground: #8f8f8f;
 
-  --accent: #1b1f26;
-  --accent-foreground: #f4f6fa;
+  --accent: #161616;
+  --accent-foreground: #ffffff;
 
   --destructive: #e5675f;
 
-  --border: #262b33;
-  --input: #2b313a;
-  --ring: #ebb94a;
+  --border: #1e1e1e;
+  --input: #262626;
+  --ring: #52d827;
 
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 
-  --accent-amber: #ebb94a;
-  --accent-amber-foreground: #1a1408;
+  --accent-lime: #52d827;
+  --accent-lime-foreground: #050505;
 
   --status-new: #6ea8fe;
-  --status-negotiating: #ebb94a;
-  --status-accepted: #3dd68c;
-  --status-rejected: #9aa3af;
+  --status-negotiating: #e8b64a;
+  --status-accepted: #52d827;
+  --status-rejected: #8f8f8f;
 }
 
 @layer base {
@@ -100,7 +101,12 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
-  /* Subtle ambient wash behind the app — warm amber, very low opacity, top. */
+  /* Big headings: elegance from size, not weight (Switzer neo-grotesk). */
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+  }
+  /* Subtle ambient wash behind the app — lime, very low opacity, top. */
   body::before {
     content: "";
     position: fixed;
@@ -108,9 +114,61 @@
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(
-      60rem 40rem at 50% -10%,
-      color-mix(in oklab, var(--accent-amber) 7%, transparent),
+      60rem 40rem at 50% -12%,
+      color-mix(in oklab, var(--accent-lime) 6%, transparent),
       transparent 70%
     );
+  }
+}
+
+@layer components {
+  /* Signature #1 — corner-bracket mono label (from the landing). Lime,
+     uppercase, wrapped in two hairline corner brackets. */
+  .bracket-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-lime);
+    display: inline-block;
+    position: relative;
+    padding: 0.35rem 0.7rem;
+  }
+  .bracket-label::before,
+  .bracket-label::after {
+    content: "";
+    position: absolute;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: 1px solid var(--accent-lime);
+  }
+  .bracket-label::before {
+    top: 0;
+    left: 0;
+    border-right: none;
+    border-bottom: none;
+  }
+  .bracket-label::after {
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: none;
+  }
+
+  /* Signature #2 — the brand lime-gradient CTA (black text, glow on hover).
+     Reserved for the single key action per screen. */
+  .btn-lime {
+    background: linear-gradient(120deg, #66e63c, #3da31e);
+    color: #050505;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .btn-lime:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 2rem rgba(82, 216, 39, 0.35);
   }
 }

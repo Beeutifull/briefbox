@@ -16,7 +16,7 @@ export async function createStudioAction(
   if (!session) redirect("/login");
 
   const parsed = schema.safeParse({ name: formData.get("name") });
-  if (!parsed.success) return { error: "Ime studija: 2–60 karaktera." };
+  if (!parsed.success) return { error: "Studio name: 2–60 characters." };
 
   await createOrgForUser({ userId: session.user.id, name: parsed.data.name });
   redirect("/dashboard");

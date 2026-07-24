@@ -19,7 +19,7 @@ import { upgradeToProAction } from "../actions";
 export const dynamic = "force-dynamic";
 
 const fmtDate = (d: Date) =>
-  new Intl.DateTimeFormat("sr-RS", {
+  new Intl.DateTimeFormat("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -51,7 +51,7 @@ export default async function BriefDetailPage({
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" />
-        Nazad na listu
+        Back to requests
       </Link>
 
       <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
@@ -63,7 +63,7 @@ export default async function BriefDetailPage({
             <StatusBadge status={brief.status} />
             {isArchived ? (
               <span className="rounded-full border border-border/70 bg-secondary/60 px-2 py-0.5 text-xs text-muted-foreground">
-                Arhivirano
+                Archived
               </span>
             ) : null}
           </div>
@@ -74,63 +74,61 @@ export default async function BriefDetailPage({
       </div>
 
       {isLocked ? (
-        <section className="mt-8 flex flex-col items-center rounded-2xl border border-accent-amber/30 bg-accent-amber/[0.05] px-6 py-14 text-center">
-          <span className="grid size-11 place-items-center rounded-full bg-accent-amber/10 text-accent-amber">
+        <section className="mt-8 flex flex-col items-center rounded-xl border border-accent-lime/30 bg-accent-lime/[0.05] px-6 py-14 text-center">
+          <span className="grid size-11 place-items-center rounded-full bg-accent-lime/10 text-accent-lime">
             <Lock className="size-5" />
           </span>
           <h2 className="mt-4 text-lg font-semibold">
-            Zahtev je preko free limita
+            This request is over the free limit
           </h2>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-            Free plan pokriva 5 zahteva mesečno. Pređi na Pro da otvoriš ovaj i
-            sve buduće zahteve — neograničeno.
+            The free plan covers 5 requests per month. Upgrade to Pro to unlock
+            this and every future request — unlimited.
           </p>
           <form action={upgradeToProAction} className="mt-5">
-            <Button type="submit">Upgrade na Pro</Button>
+            <Button type="submit" variant="lime">
+              Upgrade to Pro
+            </Button>
           </form>
         </section>
       ) : (
         <>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {/* Sirovo — kako je klijent ukucao (monospace, signature) */}
-            <section className="rounded-xl border border-border/60 bg-card p-5">
-              <h2 className="flex items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                <span className="size-1.5 rounded-full bg-status-rejected" />
-                Sirov zahtev
-              </h2>
-              <pre className="mt-3 font-mono text-[13px] leading-relaxed whitespace-pre-wrap text-muted-foreground">
+            {/* Raw — exactly how the client typed it (monospace, signature) */}
+            <section className="rounded-lg border border-border/60 bg-card p-5">
+              <span className="bracket-label !text-muted-foreground before:!border-muted-foreground after:!border-muted-foreground">
+                Raw request
+              </span>
+              <pre className="mt-4 font-mono text-[13px] leading-relaxed whitespace-pre-wrap text-muted-foreground">
                 {brief.rawRequest}
               </pre>
             </section>
 
-            {/* Strukturirano — AI izlaz */}
-            <section className="rounded-xl border border-accent-amber/25 bg-card p-5">
-              <h2 className="flex items-center gap-2 text-xs font-medium tracking-wide text-accent-amber uppercase">
-                <span className="size-1.5 rounded-full bg-status-accepted" />
-                Strukturiran brief
-              </h2>
+            {/* Structured — AI output */}
+            <section className="rounded-lg border border-accent-lime/25 bg-card p-5">
+              <span className="bracket-label">Structured brief</span>
               {s === null ? (
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Još nije strukturirano.
+                <p className="mt-4 text-sm text-muted-foreground">
+                  Not structured yet.
                 </p>
               ) : (
                 <dl className="mt-4 space-y-3.5 text-sm">
-                  <Field label="Obim">{s.scope}</Field>
+                  <Field label="Scope">{s.scope}</Field>
                   <Field label="Deliverables">
                     <ul className="space-y-1">
                       {s.deliverables.map((d, i) => (
                         <li key={i} className="flex gap-2">
-                          <span className="text-accent-amber">·</span>
+                          <span className="text-accent-lime">·</span>
                           {d}
                         </li>
                       ))}
                     </ul>
                   </Field>
                   <div className="grid grid-cols-2 gap-3">
-                    <Field label="Rok">{s.deadline ?? "—"}</Field>
-                    <Field label="Budžet">{s.budget ?? "—"}</Field>
+                    <Field label="Deadline">{s.deadline ?? "—"}</Field>
+                    <Field label="Budget">{s.budget ?? "—"}</Field>
                   </div>
-                  <Field label="Otvorena pitanja">
+                  <Field label="Open questions">
                     {s.openQuestions.length === 0 ? (
                       <span className="text-muted-foreground">—</span>
                     ) : (
@@ -140,15 +138,15 @@ export default async function BriefDetailPage({
                             key={i}
                             className="flex gap-2 text-muted-foreground"
                           >
-                            <span className="text-accent-amber">?</span>
+                            <span className="text-accent-lime">?</span>
                             {q}
                           </li>
                         ))}
                       </ul>
                     )}
                   </Field>
-                  <Field label="Procena">
-                    <span className="inline-flex items-center rounded-md border border-border/70 bg-secondary/60 px-2 py-0.5 text-xs font-medium">
+                  <Field label="Estimate">
+                    <span className="inline-flex items-center rounded-md border border-border/70 bg-secondary/60 px-2 py-0.5 font-mono text-xs font-medium">
                       {s.sizeEstimate}
                     </span>
                   </Field>
@@ -157,8 +155,8 @@ export default async function BriefDetailPage({
             </section>
           </div>
 
-          {/* Akcije */}
-          <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-border/60 bg-card px-4 py-3">
+          {/* Actions */}
+          <div className="mt-5 flex flex-wrap items-center gap-3 rounded-lg border border-border/60 bg-card px-4 py-3">
             <form
               action={updateStatusAction.bind(null, brief.id)}
               className="flex items-center gap-2"
@@ -179,7 +177,7 @@ export default async function BriefDetailPage({
                 ))}
               </select>
               <Button type="submit" size="sm" variant="secondary">
-                Sačuvaj
+                Save
               </Button>
             </form>
 
@@ -187,14 +185,14 @@ export default async function BriefDetailPage({
               <form action={restructureBriefAction.bind(null, brief.id)}>
                 <Button type="submit" size="sm" variant="ghost">
                   <RotateCw />
-                  Strukturiraj ponovo
+                  Re-structure
                 </Button>
               </form>
               <form
                 action={toggleArchiveAction.bind(null, brief.id, !isArchived)}
               >
                 <Button type="submit" size="sm" variant="outline">
-                  {isArchived ? "Vrati iz arhive" : "Arhiviraj"}
+                  {isArchived ? "Unarchive" : "Archive"}
                 </Button>
               </form>
             </div>

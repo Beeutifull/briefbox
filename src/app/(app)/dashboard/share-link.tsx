@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/button";
 
 export function ShareLink({ url }: { url: string }) {
   const [copied, setCopied] = useState(false);
-  // Prikaži samo /b/slug deo (kraće); kopira se pun URL.
+  // Show only the /b/slug part (shorter); the full URL is copied.
   const shortPath = url.replace(/^https?:\/\/[^/]+/, "");
 
   return (
     <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-card py-1 pr-1 pl-3">
-      <span className="text-xs text-muted-foreground">Javni link</span>
+      <span className="text-xs text-muted-foreground">Public link</span>
       <code className="font-mono text-xs text-foreground">{shortPath}</code>
       <Button
         type="button"
@@ -25,11 +25,11 @@ export function ShareLink({ url }: { url: string }) {
       >
         {copied ? (
           <>
-            <Check className="text-status-accepted" /> Kopirano
+            <Check className="text-status-accepted" /> Copied
           </>
         ) : (
           <>
-            <Copy /> Kopiraj
+            <Copy /> Copy
           </>
         )}
       </Button>

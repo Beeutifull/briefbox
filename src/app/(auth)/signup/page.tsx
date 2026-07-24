@@ -9,11 +9,12 @@ import { z } from "zod";
 import { authClient } from "@/lib/auth/client";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Wordmark } from "@/components/wordmark";
 
 const signupSchema = z.object({
-  name: z.string().min(2, "Najmanje 2 karaktera"),
-  email: z.email("Unesi ispravan email"),
-  password: z.string().min(8, "Najmanje 8 karaktera"),
+  name: z.string().min(2, "At least 2 characters"),
+  email: z.email("Enter a valid email"),
+  password: z.string().min(8, "At least 8 characters"),
 });
 
 type SignupValues = z.infer<typeof signupSchema>;
@@ -31,7 +32,7 @@ export default function SignupPage() {
     setServerError(null);
     const { error } = await authClient.signUp.email(values);
     if (error) {
-      setServerError(error.message ?? "Registracija nije uspela");
+      setServerError(error.message ?? "Sign up failed");
       return;
     }
     router.push("/dashboard");
@@ -40,17 +41,14 @@ export default function SignupPage() {
 
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-sm flex-col justify-center px-4">
-      <Link href="/" className="mb-8 flex items-center gap-2.5">
-        <span className="grid size-6 place-items-center rounded-md bg-accent-amber text-[13px] font-bold text-accent-amber-foreground">
-          B
-        </span>
-        <span className="font-semibold tracking-tight">Briefbox</span>
+      <Link href="/" className="mb-8 flex items-center">
+        <Wordmark className="text-base" />
       </Link>
 
-      <div className="rounded-2xl border border-border/60 bg-card p-6">
-        <h1 className="text-xl font-semibold tracking-tight">Napravi nalog</h1>
+      <div className="rounded-xl border border-border/60 bg-card p-6">
+        <h1 className="text-xl font-semibold tracking-tight">Create account</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Za par sekundi dobijaš svoj javni link za prijem zahteva.
+          Get your public link for incoming requests in seconds.
         </p>
 
         <form
@@ -59,7 +57,7 @@ export default function SignupPage() {
           noValidate
         >
           <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium">Ime</span>
+            <span className="text-sm font-medium">Name</span>
             <Input type="text" autoComplete="name" {...register("name")} />
             {errors.name && (
               <span className="text-sm text-destructive">
@@ -77,7 +75,7 @@ export default function SignupPage() {
             )}
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium">Lozinka</span>
+            <span className="text-sm font-medium">Password</span>
             <Input
               type="password"
               autoComplete="new-password"
@@ -99,18 +97,18 @@ export default function SignupPage() {
             disabled={isSubmitting}
             className="mt-1 h-10 w-full"
           >
-            {isSubmitting ? "Kreiram nalog…" : "Napravi nalog"}
+            {isSubmitting ? "Creating account…" : "Create account"}
           </Button>
         </form>
       </div>
 
       <p className="mt-5 text-center text-sm text-muted-foreground">
-        Već imaš nalog?{" "}
+        Already have an account?{" "}
         <Link
           href="/login"
           className="font-medium text-foreground hover:underline"
         >
-          Prijavi se
+          Sign in
         </Link>
       </p>
     </main>

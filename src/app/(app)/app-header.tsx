@@ -4,6 +4,7 @@ import { getAuth } from "@/lib/auth";
 import { getOrgForUser } from "@/lib/org";
 import { getSubscriptionPlan } from "@/lib/billing/plan";
 import { cn } from "@/lib/utils";
+import { Wordmark } from "@/components/wordmark";
 import { SignOutButton } from "./dashboard/sign-out-button";
 
 // App-shell header preko (app) ruta: wordmark, ime studija, plan, odjava.
@@ -15,13 +16,10 @@ export async function AppHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-border/60 bg-background/70 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
-        <Link href="/dashboard" className="flex items-center gap-2.5">
-          <span className="grid size-6 place-items-center rounded-md bg-accent-amber text-[13px] font-bold text-accent-amber-foreground">
-            B
-          </span>
-          <span className="font-semibold tracking-tight">Briefbox</span>
+        <Link href="/dashboard" className="flex items-center gap-3">
+          <Wordmark />
           {org ? (
-            <span className="hidden text-sm text-muted-foreground sm:inline">
+            <span className="hidden border-l border-border/70 pl-3 text-sm text-muted-foreground sm:inline">
               {org.name}
             </span>
           ) : null}
@@ -30,9 +28,9 @@ export async function AppHeader() {
         <div className="flex items-center gap-2.5">
           <span
             className={cn(
-              "rounded-full border px-2.5 py-0.5 text-xs font-medium",
+              "rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em]",
               plan === "pro"
-                ? "border-accent-amber/40 bg-accent-amber/10 text-accent-amber"
+                ? "border-accent-lime/40 bg-accent-lime/10 text-accent-lime"
                 : "border-border/70 bg-secondary/60 text-muted-foreground",
             )}
           >

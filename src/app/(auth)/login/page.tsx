@@ -9,10 +9,11 @@ import { z } from "zod";
 import { authClient } from "@/lib/auth/client";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Wordmark } from "@/components/wordmark";
 
 const loginSchema = z.object({
-  email: z.email("Unesi ispravan email"),
-  password: z.string().min(8, "Najmanje 8 karaktera"),
+  email: z.email("Enter a valid email"),
+  password: z.string().min(8, "At least 8 characters"),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;
@@ -30,7 +31,7 @@ export default function LoginPage() {
     setServerError(null);
     const { error } = await authClient.signIn.email(values);
     if (error) {
-      setServerError(error.message ?? "Prijava nije uspela");
+      setServerError(error.message ?? "Sign in failed");
       return;
     }
     router.push("/dashboard");
@@ -39,17 +40,14 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-sm flex-col justify-center px-4">
-      <Link href="/" className="mb-8 flex items-center gap-2.5">
-        <span className="grid size-6 place-items-center rounded-md bg-accent-amber text-[13px] font-bold text-accent-amber-foreground">
-          B
-        </span>
-        <span className="font-semibold tracking-tight">Briefbox</span>
+      <Link href="/" className="mb-8 flex items-center">
+        <Wordmark className="text-base" />
       </Link>
 
-      <div className="rounded-2xl border border-border/60 bg-card p-6">
-        <h1 className="text-xl font-semibold tracking-tight">Prijava</h1>
+      <div className="rounded-xl border border-border/60 bg-card p-6">
+        <h1 className="text-xl font-semibold tracking-tight">Sign in</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Nastavi na svoj dashboard.
+          Continue to your dashboard.
         </p>
 
         <form
@@ -67,7 +65,7 @@ export default function LoginPage() {
             )}
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium">Lozinka</span>
+            <span className="text-sm font-medium">Password</span>
             <Input
               type="password"
               autoComplete="current-password"
@@ -89,18 +87,18 @@ export default function LoginPage() {
             disabled={isSubmitting}
             className="mt-1 h-10 w-full"
           >
-            {isSubmitting ? "Prijavljujem…" : "Prijavi se"}
+            {isSubmitting ? "Signing in…" : "Sign in"}
           </Button>
         </form>
       </div>
 
       <p className="mt-5 text-center text-sm text-muted-foreground">
-        Nemaš nalog?{" "}
+        Don&apos;t have an account?{" "}
         <Link
           href="/signup"
           className="font-medium text-foreground hover:underline"
         >
-          Napravi nalog
+          Create account
         </Link>
       </p>
     </main>

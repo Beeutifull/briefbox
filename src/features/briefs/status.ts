@@ -13,13 +13,13 @@ export const BRIEF_STATUSES = [
 ] as const satisfies readonly BriefStatus[];
 
 const LABELS: Record<BriefStatus, string> = {
-  new: "Novo",
-  negotiating: "Pregovori",
-  accepted: "Prihvaćeno",
-  rejected: "Odbijeno",
+  new: "New",
+  negotiating: "Negotiating",
+  accepted: "Accepted",
+  rejected: "Rejected",
 };
 
-/** Srpska labela za status; enum vrednost ostaje engleska u bazi. */
+/** Human label for a status; the enum value stays as-is in the database. */
 export function statusLabel(status: BriefStatus): string {
   return LABELS[status];
 }

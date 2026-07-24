@@ -25,16 +25,19 @@ export async function submitIntakeAction(
     budget: formData.get("budget"),
   });
   if (!parsed.success) {
-    return { error: "Proveri polja: ime, ispravan email i opis su obavezni." };
+    return {
+      error:
+        "Check the fields: name, a valid email and a description are required.",
+    };
   }
 
   try {
     const created = await createIntakeBrief(slug, parsed.data);
     if (!created) {
-      return { error: "Ovaj link ne postoji." };
+      return { error: "This link doesn't exist." };
     }
     return { success: true };
   } catch {
-    return { error: "Došlo je do greške, pokušaj ponovo." };
+    return { error: "Something went wrong, please try again." };
   }
 }
