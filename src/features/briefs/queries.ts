@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { briefs } from "@/features/briefs/schema";
 import type { BriefStatus } from "@/features/briefs/status";
+import type { StructuredBrief } from "@/features/briefs/schema";
 
 export type Brief = typeof briefs.$inferSelect;
 
@@ -50,6 +51,21 @@ export async function setBriefArchived(
   const updated = await getDb()
     .update(briefs)
     .set({ archivedAt: archived ? new Date() : null, updatedAt: new Date() })
+    .where(and(eq(briefs.id, briefId), eq(briefs.orgId, orgId)))
+    .returning({ id: briefs.id });
+  return updated.length > 0;
+}
+
+/** Upisuje AI strukturu; vraća true ako je red vlasnika ažuriran. */
+export async function updateBriefStructured(
+  briefId: string,
+  orgId: string,
+  structured: StructuredBrief,
+): Promise<boolean> {
+  if (!UUID_RE.test(briefId)) return false;
+  const updated = await getDb()
+    .update(briefs)
+    .set({ structured, updatedAt: new Date() })
     .where(and(eq(briefs.id, briefId), eq(briefs.orgId, orgId)))
     .returning({ id: briefs.id });
   return updated.length > 0;

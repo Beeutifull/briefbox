@@ -7,6 +7,7 @@ import {
   getBriefForOrg,
   setBriefArchived,
   updateBriefStatus,
+  updateBriefStructured,
 } from "@/features/briefs/queries";
 
 // Radi samo kad je DATABASE_URL prisutan (lokalni briefbox-test-pg).
@@ -73,5 +74,21 @@ describe.skipIf(!process.env.DATABASE_URL)("briefs queries (integration)", () =>
     expect((await getBriefForOrg(briefId, orgAId))?.archivedAt).not.toBeNull();
     expect(await setBriefArchived(briefId, orgAId, false)).toBe(true);
     expect((await getBriefForOrg(briefId, orgAId))?.archivedAt).toBeNull();
+  });
+
+  it("updateBriefStructured menja vlasniku, odbija tuđi i nevalidan UUID", async () => {
+    const s = {
+      scope: "Novo",
+      deliverables: ["X"],
+      deadline: null,
+      budget: null,
+      openQuestions: [],
+      sizeEstimate: "S" as const,
+    };
+    expect(await updateBriefStructured(briefId, orgBId, s)).toBe(false);
+    expect(await updateBriefStructured("bad-uuid", orgAId, s)).toBe(false);
+    expect(await updateBriefStructured(briefId, orgAId, s)).toBe(true);
+    const b = await getBriefForOrg(briefId, orgAId);
+    expect(b?.structured?.scope).toBe("Novo");
   });
 });
