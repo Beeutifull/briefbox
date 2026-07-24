@@ -5,11 +5,18 @@ import type { BriefStatus } from "@/features/briefs/status";
 
 export type Brief = typeof briefs.$inferSelect;
 
+// `briefs.id` je Postgres `uuid` kolona: nevalidan format izaziva 22P02
+// cast-throw u bazi (propagira kao 500), umesto očekivanog notFound().
+// Nevalidan format tretiramo kao „ne postoji" pre bilo kakvog upita.
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 /** Brief samo ako pripada datom org-u (autorizacija). Inače null. */
 export async function getBriefForOrg(
   briefId: string,
   orgId: string,
 ): Promise<Brief | null> {
+  if (!UUID_RE.test(briefId)) return null;
   const rows = await getDb()
     .select()
     .from(briefs)
@@ -24,6 +31,7 @@ export async function updateBriefStatus(
   orgId: string,
   status: BriefStatus,
 ): Promise<boolean> {
+  if (!UUID_RE.test(briefId)) return false;
   const updated = await getDb()
     .update(briefs)
     .set({ status, updatedAt: new Date() })
@@ -38,6 +46,7 @@ export async function setBriefArchived(
   orgId: string,
   archived: boolean,
 ): Promise<boolean> {
+  if (!UUID_RE.test(briefId)) return false;
   const updated = await getDb()
     .update(briefs)
     .set({ archivedAt: archived ? new Date() : null, updatedAt: new Date() })
