@@ -20,7 +20,7 @@ const eslintConfig = defineConfig([
   },
   {
     // CLI scripts (e.g. seed) legitimately print progress/output to stdout.
-    files: ["scripts/**/*.ts"],
+    files: ["scripts/**/*.{ts,mjs}"],
     rules: {
       "no-console": "off",
     },
