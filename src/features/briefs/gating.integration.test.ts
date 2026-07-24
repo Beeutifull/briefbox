@@ -7,12 +7,15 @@ import { setPlan } from "@/lib/billing/plan";
 import { getLockInfo } from "@/features/briefs/gating";
 
 describe.skipIf(!process.env.DATABASE_URL)("getLockInfo (integration)", () => {
-  const db = getDb();
+  // getDb() u beforeAll (ne u describe body) — describe body se izvršava i za
+  // skipIf-preskočen suite, pa bi getDb() bacio "DATABASE_URL not set" na CI.
+  let db: ReturnType<typeof getDb>;
   const slug = "lock-itest-" + process.pid;
   let orgId = "";
   const ids: string[] = [];
 
   beforeAll(async () => {
+    db = getDb();
     const [o] = await db
       .insert(orgs)
       .values({ name: "Lock Test", slug })

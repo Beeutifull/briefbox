@@ -5,11 +5,14 @@ import { orgs } from "@/lib/db/schema";
 import { getOrgBySlug } from "@/lib/org";
 
 describe.skipIf(!process.env.DATABASE_URL)("getOrgBySlug (integration)", () => {
-  const db = getDb();
+  // getDb() u beforeAll (ne u describe body) — describe body se izvršava i za
+  // skipIf-preskočen suite, pa bi getDb() bacio "DATABASE_URL not set" na CI.
+  let db: ReturnType<typeof getDb>;
   const slug = "orgslug-itest-" + process.pid;
   let orgId = "";
 
   beforeAll(async () => {
+    db = getDb();
     const [o] = await db
       .insert(orgs)
       .values({ name: "Slug Test", slug })

@@ -9,7 +9,9 @@ import type { IntakeInput } from "@/features/intake/schema";
 describe.skipIf(!process.env.DATABASE_URL)(
   "createIntakeBrief (integration)",
   () => {
-    const db = getDb();
+    // getDb() u beforeAll (ne u describe body) — describe body se izvršava i za
+    // skipIf-preskočen suite, pa bi getDb() bacio "DATABASE_URL not set" na CI.
+    let db: ReturnType<typeof getDb>;
     const slug = "intake-itest-" + process.pid;
     let orgId = "";
 
@@ -22,6 +24,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
     };
 
     beforeAll(async () => {
+      db = getDb();
       const [o] = await db
         .insert(orgs)
         .values({ name: "Intake Test", slug })

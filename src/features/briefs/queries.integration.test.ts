@@ -14,13 +14,16 @@ import {
 describe.skipIf(!process.env.DATABASE_URL)(
   "briefs queries (integration)",
   () => {
-    const db = getDb();
+    // getDb() u beforeAll (ne u describe body) — describe body se izvršava i za
+    // skipIf-preskočen suite, pa bi getDb() bacio "DATABASE_URL not set" na CI.
+    let db: ReturnType<typeof getDb>;
     const suffix = "itest-" + process.pid;
     let orgAId = "";
     let orgBId = "";
     let briefId = "";
 
     beforeAll(async () => {
+      db = getDb();
       const [a] = await db
         .insert(orgs)
         .values({ name: "A " + suffix, slug: "a-" + suffix })
