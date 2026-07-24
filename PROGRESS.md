@@ -26,8 +26,13 @@
   javna ruta /b/[slug] (van (app), bez auth) + forma + server action. Honeypot autofill-safe (hp_field).
   E2e smoke: /b/demo-studio 200, /b/ne-postoji 404. Rate-limit/email izostavljeni (TODO connect).
   Gasi 404 na dashboard share link-u. Merguje se u main + push.
-- Sledeće: ink. 4 (AI live wrapper: lib/ai/client.ts + Claude Sonnet, uz stub već gotov) →
-  5 (gating/paywall) → connect faza (pravi ključevi + deploy + Loom);
+- INK. 4 GOTOV (sesija 8, SDD 5 taskova + final-review fix, review clean, 57 testova):
+  @anthropic-ai/sdk + generičan lib/ai/client.ts (strict tool use, timeout, maxRetries:0);
+  StructuredBrief Zod + strict-tool schema; structureBrief live grana (claude-sonnet-5) + fallback na stub
+  (pad AI poziva ne obara app); updateBriefStructured (org-scoped); dugme "Strukturiraj ponovo" na detalju.
+  Svi testovi mock-uju SDK (nula tokena); default AI_MODE=stub ostaje. Live opt-in za connect fazu.
+  E2e smoke prošao. Merguje se u main + push.
+- Sledeće: ink. 5 (gating/paywall + AI predlog odgovora Pro-only) → connect faza (pravi ključevi + deploy + Loom);
   paralelno: 8-nedeljni instrumentovan GTM plan (audit→fix, nedeljni signali, tačke odluke)
 - Otvoreno: shadcn base=`radix/nova` (potvrditi branding);
   RATE-LIMIT javnog intake-a izostavljen (honeypot jedina zaštita) — Must-fix pre javne ekspozicije (connect);
@@ -47,6 +52,16 @@
 - Sledeće: ...
 - Otvoreno: ...
 -->
+
+## [2026-07-24] Sesija 8
+
+- Urađeno: Ink. 4 AI live strukturiranje (brainstorming → spec → plan uz claude-api skill → SDD 5 taskova + final-review fix).
+  Generičan Anthropic wrapper (strict tool use, timeout, maxRetries:0), StructuredBrief Zod+tool schema,
+  live grana claude-sonnet-5 sa fallback na stub (nikad ne obara app), updateBriefStructured, dugme "Strukturiraj ponovo".
+  Final review: maxRetries množio timeout (~45s) → maxRetries:0; + request-shape assert test. 57/57 testova, mock (nula tokena).
+  Mergovano u main + push.
+- Sledeće: ink. 5 (gating/paywall).
+- Otvoreno: live grana nije e2e-testirana bez ANTHROPIC_API_KEY (connect faza); default stub. Repo je PNPM.
 
 ## [2026-07-24] Sesija 7
 
