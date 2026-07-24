@@ -7,7 +7,7 @@ import { getBriefForOrg } from "@/features/briefs/queries";
 import { BRIEF_STATUSES, statusLabel } from "@/features/briefs/status";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { toggleArchiveAction, updateStatusAction } from "./actions";
+import { restructureBriefAction, toggleArchiveAction, updateStatusAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -127,6 +127,12 @@ export default async function BriefDetailPage({
         <form action={toggleArchiveAction.bind(null, brief.id, !isArchived)}>
           <Button type="submit" variant="outline">
             {isArchived ? "Vrati iz arhive" : "Arhiviraj"}
+          </Button>
+        </form>
+
+        <form action={restructureBriefAction.bind(null, brief.id)}>
+          <Button type="submit" variant="outline">
+            Strukturiraj ponovo
           </Button>
         </form>
       </div>
