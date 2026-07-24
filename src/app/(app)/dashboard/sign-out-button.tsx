@@ -15,7 +15,7 @@ export function SignOutButton() {
 
   return (
     <Button type="button" variant="ghost" size="sm" onClick={onClick}>
-      Odjava
+      Sign out
     </Button>
   );
 }

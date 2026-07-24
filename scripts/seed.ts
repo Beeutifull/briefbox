@@ -20,201 +20,196 @@ type SeedBrief = {
   rawRequest: string;
   status: BriefStatus;
   archived?: boolean;
-  // Ručno napisana struktura — kako bi pravi AI (ink. 4 live) sredio haotičan
-  // zahtev. Za demo (stub mod) upisujemo je direktno, da before/after bude
-  // ubedljiv; deterministički stub na proizvoljnom tekstu daje slabiji izlaz.
+  // Hand-written structure — how the real AI would clean up a messy request.
+  // For the demo (stub mode) we write it directly so the before/after is
+  // convincing; the deterministic stub gives weaker output on free-form text.
   structured: StructuredBrief;
 };
 
-// Realni, blago haotični zahtevi — kako klijenti stvarno pišu (mala slova,
-// bez interpunkcije, nedostaju rok/budžet, mešane teme). 8 briefova > free
-// limit 5 → 3 zaključana (paywall). Struktura pokazuje AI vrednost.
+// Real, slightly messy requests — how clients actually write (lowercase, no
+// punctuation, missing deadline/budget, mixed topics). 8 briefs > free limit
+// 5 → 3 locked (paywall). The structure shows the AI's value.
 const SEED_BRIEFS: SeedBrief[] = [
   {
-    clientName: "Restoran Dorćol",
-    clientEmail: "info@dorcolbistro.rs",
+    clientName: "Nolita Kitchen",
+    clientEmail: "hello@nolitakitchen.com",
     rawRequest:
-      "pozdrav, otvaramo novi restoran u centru i treba nam sajt. nesto lepo da se vide slike hrane, meni, radno vreme, i da moze rezervacija stola online ako moze. logo vec imamo. ne znam koliko to kosta sve, recite mi. hteli bismo pre otvaranja a otvaramo za mesec i po otprilike",
+      "hey, we're opening a new spot downtown and need a website. something nice where you can see the food photos, the menu, hours, and online table reservations if possible. we already have a logo. not sure what all that costs, let me know. we'd want it before we open, which is in about six weeks",
     status: "new",
     structured: {
       scope:
-        "Sajt za novi restoran u centru — prezentacija ponude i online rezervacija stola.",
+        "Website for a new downtown restaurant — showcase the menu and online table reservations.",
       deliverables: [
-        "Galerija jela (fotografije)",
-        "Meni stranica",
-        "Radno vreme i lokacija",
-        "Online rezervacija stola",
-        "Integracija postojećeg logotipa",
+        "Food photo gallery",
+        "Menu page",
+        "Hours and location",
+        "Online table reservations",
+        "Integrate existing logo",
       ],
-      deadline: "Pre otvaranja (~6 nedelja)",
+      deadline: "Before opening (~6 weeks)",
       budget: null,
       openQuestions: [
-        "Koliki je okvirni budžet?",
-        "Da li rezervacije idu na email ili u sistem (kalendar)?",
-        "Ko obezbeđuje fotografije jela?",
+        "What's the rough budget?",
+        "Do reservations go to email or into a system (calendar)?",
+        "Who provides the food photography?",
       ],
       sizeEstimate: "M",
     },
   },
   {
-    clientName: "Lea (fintech startup)",
-    clientEmail: "lea@getvibe.app",
+    clientName: "Maya (fintech startup)",
+    clientEmail: "maya@getvibe.app",
     rawRequest:
-      "Ćao! Radimo fintech aplikaciju za mlade i treba nam kompletan brend — logo, boje, font — i onda landing za waitlist. Gledali smo Revolut i N26 za inspiraciju ali hoćemo nešto svežije, manje korporativno. Budžet je fleksibilan ako je kvalitetno, negde 2-3k. Treba nam za pitch investitorima krajem meseca.",
+      "Hi! We're building a fintech app for Gen Z and need a full brand — logo, colors, type — and then a waitlist landing page. We looked at Cash App and Mercury for inspiration but want something fresher, less corporate. Budget's flexible if the quality's there, somewhere around 2-3k. We need it for our investor pitch at the end of the month.",
     status: "negotiating",
     structured: {
-      scope:
-        "Vizuelni identitet i landing za waitlist fintech aplikacije za mlade.",
+      scope: "Visual identity and waitlist landing for a Gen Z fintech app.",
       deliverables: [
         "Logo",
-        "Paleta boja i tipografija",
-        "Osnovni brand guideline",
-        "Landing stranica sa waitlist prijavom",
+        "Color palette and typography",
+        "Basic brand guidelines",
+        "Landing page with waitlist signup",
       ],
-      deadline: "Kraj meseca (pre pitch-a investitorima)",
-      budget: "2.000–3.000 EUR",
+      deadline: "End of month (before investor pitch)",
+      budget: "$2,000–3,000",
       openQuestions: [
-        "Da li je naziv brenda već definisan?",
-        "Treba li i dizajn samog app-a ili samo brend + landing?",
+        "Is the brand name already decided?",
+        "Do you need the app UI too, or just brand + landing?",
       ],
       sizeEstimate: "L",
     },
   },
   {
-    clientName: "Frizerski salon Milena",
-    clientEmail: "salon.milena@gmail.com",
+    clientName: "Bloom Hair Studio",
+    clientEmail: "bloomhairstudio@gmail.com",
     rawRequest:
-      "treba mi neko da mi sredi instagram, objave za salon, mozda 12ak komada mesecno i par prica. placam mesecno. javi se sto pre",
+      "i need someone to run my instagram, posts for the salon, maybe 12 or so a month and a few stories. paying monthly. reach out asap",
     status: "new",
     structured: {
-      scope: "Mesečno vođenje Instagram sadržaja za frizerski salon.",
-      deliverables: [
-        "~12 objava mesečno",
-        "Nekoliko Instagram priča (stories)",
-      ],
+      scope: "Monthly Instagram content management for a hair salon.",
+      deliverables: ["~12 posts per month", "A few Instagram stories"],
       deadline: null,
       budget: null,
       openQuestions: [
-        "Koliki je mesečni budžet?",
-        "Dobijaš li fotografije od salona ili treba i snimanje?",
-        "Da li uključuje pisanje opisa (copy)?",
+        "What's the monthly budget?",
+        "Do you provide photos or is shooting needed too?",
+        "Does it include writing captions (copy)?",
       ],
       sizeEstimate: "S",
     },
   },
   {
-    clientName: "Bojan / Kozmetika Shop",
-    clientEmail: "bojan@glowshop.rs",
+    clientName: "Derek / Glow Skincare",
+    clientEmail: "derek@glowskincare.co",
     rawRequest:
-      "imamo shopify prodavnicu kozmetike, prodaja ide ok ali sajt izgleda zastarelo i ljudi se zale da je spor. treba redizajn, bolje slike proizvoda, i ako moze neki email flow za napustene korpe. hitno pre black friday sezone, to nam je najjace",
+      "we have a shopify skincare store, sales are ok but the site looks dated and people say it's slow. need a redesign, better product photos, and if possible an abandoned cart email flow. urgent before the black friday season, that's our biggest one",
     status: "new",
     structured: {
       scope:
-        "Redizajn i ubrzanje postojeće Shopify prodavnice kozmetike + email tok.",
+        "Redesign and speed up an existing Shopify skincare store + email flow.",
       deliverables: [
-        "Redizajn ključnih stranica",
-        "Optimizacija brzine sajta",
-        "Bolji prikaz proizvoda",
-        "Email flow za napuštene korpe",
+        "Redesign of key pages",
+        "Site speed optimization",
+        "Better product presentation",
+        "Abandoned cart email flow",
       ],
-      deadline: "Pre Black Friday sezone",
+      deadline: "Before the Black Friday season",
       budget: null,
       openQuestions: [
-        "Koliki je budžet?",
-        "Koliko proizvoda/stranica ima prodavnica?",
-        "Koji email alat koristite (Klaviyo, Mailchimp)?",
+        "What's the budget?",
+        "How many products/pages does the store have?",
+        "Which email tool do you use (Klaviyo, Mailchimp)?",
       ],
       sizeEstimate: "M",
     },
   },
   {
-    clientName: "Miloš (muzičar)",
-    clientEmail: "milos.wav@gmail.com",
+    clientName: "Marcus (musician)",
+    clientEmail: "marcus.wav@gmail.com",
     rawRequest:
-      "cao, izbacujem album u novembru i treba mi cover art, mali vizuelni identitet za singlove (ima ih 5) i neki jednostavan sajt sa linkovima na spotify i youtube. budzet oko 600e. moze?",
+      "yo, dropping an album in november and i need cover art, a small visual identity for the singles (there's 5) and a simple site with links to spotify and youtube. budget around $600. can you do it?",
     status: "accepted",
     structured: {
       scope:
-        "Vizuelni identitet muzičkog izdanja — cover, singlovi i mini sajt.",
+        "Visual identity for a music release — cover, singles and a mini site.",
       deliverables: [
-        "Cover art za album",
-        "Vizuali za 5 singlova",
-        "Mini sajt sa linkovima (Spotify, YouTube)",
+        "Album cover art",
+        "Visuals for 5 singles",
+        "Mini site with links (Spotify, YouTube)",
       ],
-      deadline: "Pre izlaska albuma (novembar)",
-      budget: "~600 EUR",
+      deadline: "Before the album drops (November)",
+      budget: "~$600",
       openQuestions: [
-        "Postoji li već vizuelni pravac ili reference?",
-        "Ko obezbeđuje fotografije/artwork materijale?",
+        "Is there an existing visual direction or references?",
+        "Who provides the photos/artwork assets?",
       ],
       sizeEstimate: "M",
     },
   },
   {
-    clientName: "AK Petrović & partneri",
-    clientEmail: "office@akpetrovic.rs",
+    clientName: "Whitman & Cole LLP",
+    clientEmail: "office@whitmancole.com",
     rawRequest:
-      "Poštovani, potrebna nam je izrada web prezentacije za advokatsku kancelariju. Ozbiljan, profesionalan izgled. Sekcije: o nama, oblasti prava, tim, kontakt. Rok i budžet po dogovoru, molimo vašu ponudu.",
+      "Hello, we need a website built for our law firm. A serious, professional look. Sections: about us, practice areas, team, contact. Timeline and budget to be discussed, please send us a proposal.",
     status: "negotiating",
     structured: {
-      scope:
-        "Web prezentacija za advokatsku kancelariju — ozbiljan, profesionalan ton.",
-      deliverables: ["Početna", "O nama", "Oblasti prava", "Tim", "Kontakt"],
+      scope: "Website for a law firm — serious, professional tone.",
+      deliverables: ["Home", "About us", "Practice areas", "Team", "Contact"],
       deadline: null,
       budget: null,
       openQuestions: [
-        "Koliki je budžet?",
-        "Do kada treba da bude gotovo?",
-        "Ko obezbeđuje tekstove i fotografije tima?",
+        "What's the budget?",
+        "When does it need to be done?",
+        "Who provides the copy and team photos?",
       ],
       sizeEstimate: "S",
     },
   },
   {
-    clientName: "BEAST GYM",
-    clientEmail: "beastgym.bg@gmail.com",
+    clientName: "IRON HOUSE GYM",
+    clientEmail: "ironhousegym@gmail.com",
     rawRequest:
-      "ej hteo bih da mi uradis kompletan brending za teretanu koju otvaram, ime imam (BEAST GYM). treba logo, majice, baneri za ulaz, instagram i sajt sa cenovnikom i rasporedom treninga. sve u paketu. koliko bi to bilo i za koliko moze? pare nisu problem ako je dobro",
+      "hey i want you to do the full branding for a gym i'm opening, i have the name (IRON HOUSE GYM). need a logo, tees, entrance banners, instagram and a site with pricing and a class schedule. all in one package. how much would that be and how fast? money's not an issue if it's good",
     status: "accepted",
     archived: true,
     structured: {
-      scope: "Kompletan brend i sajt za novu teretanu (BEAST GYM).",
+      scope: "Full brand and website for a new gym (IRON HOUSE GYM).",
       deliverables: [
         "Logo",
-        "Dizajn majica",
-        "Baneri za ulaz",
-        "Instagram vizuali",
-        "Sajt sa cenovnikom i rasporedom treninga",
+        "T-shirt design",
+        "Entrance banners",
+        "Instagram visuals",
+        "Website with pricing and class schedule",
       ],
       deadline: null,
       budget: null,
       openQuestions: [
-        "Koji je datum otvaranja (rok)?",
-        "Okvirni budžet za ceo paket?",
-        "Treba li i vođenje Instagrama ili samo vizuali?",
+        "What's the opening date (deadline)?",
+        "Rough budget for the whole package?",
+        "Do you want Instagram managed, or just the visuals?",
       ],
       sizeEstimate: "L",
     },
   },
   {
-    clientName: "Ivana M.",
-    clientEmail: "ivana.vencanje@gmail.com",
+    clientName: "Jessica R.",
+    clientEmail: "jessica.wedding@gmail.com",
     rawRequest:
-      "trebaju mi pozivnice za vencanje, i digitalne i stampane, nesto elegantno u zlatnoj boji. vencanje je krajem septembra. hvala unapred",
+      "i need wedding invitations, both digital and printed, something elegant in gold. the wedding is late september. thanks in advance",
     status: "rejected",
     structured: {
-      scope: "Dizajn pozivnica za venčanje — digitalne i za štampu.",
+      scope: "Wedding invitation design — digital and print.",
       deliverables: [
-        "Dizajn pozivnice (elegantan, zlatni akcenti)",
-        "Verzija za digitalno slanje",
-        "Fajl pripremljen za štampu",
+        "Invitation design (elegant, gold accents)",
+        "Digital version for sending",
+        "Print-ready file",
       ],
-      deadline: "Pre venčanja (kraj septembra)",
+      deadline: "Before the wedding (late September)",
       budget: null,
       openQuestions: [
-        "Koliki je budžet?",
-        "Koliko štampanih komada treba?",
-        "Ima li tema ili motiv venčanja?",
+        "What's the budget?",
+        "How many printed copies are needed?",
+        "Is there a wedding theme or motif?",
       ],
       sizeEstimate: "S",
     },

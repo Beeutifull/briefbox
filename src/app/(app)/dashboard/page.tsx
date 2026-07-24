@@ -17,7 +17,7 @@ import { upgradeToProAction } from "./actions";
 export const dynamic = "force-dynamic";
 
 const fmtDate = (d: Date) =>
-  new Intl.DateTimeFormat("sr-RS", { day: "numeric", month: "short" }).format(
+  new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short" }).format(
     d,
   );
 
@@ -55,9 +55,9 @@ export default async function DashboardPage({
     <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Zahtevi</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Requests</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Prijave klijenata iz tvog javnog linka.
+            Client submissions from your public link.
           </p>
         </div>
         <ShareLink url={publicUrl} />
@@ -65,38 +65,39 @@ export default async function DashboardPage({
 
       <div className="mt-7 flex gap-1 border-b border-border/60">
         <Tab href="/dashboard" active={!showArchived}>
-          Aktivni
+          Active
         </Tab>
         <Tab href="/dashboard?archived=1" active={showArchived}>
-          Arhiva
+          Archive
         </Tab>
       </div>
 
       {lockedIds.size > 0 ? (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent-amber/30 bg-accent-amber/[0.06] px-4 py-3.5">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-accent-lime/30 bg-accent-lime/[0.06] px-4 py-3.5">
           <div className="flex items-center gap-2.5 text-sm">
-            <Lock className="size-4 text-accent-amber" />
+            <Lock className="size-4 text-accent-lime" />
             <span>
-              <span className="font-medium">{lockedIds.size}</span> zahteva
-              zaključano ovog meseca — free plan pokriva 5.
+              <span className="font-medium">{lockedIds.size}</span>{" "}
+              {lockedIds.size === 1 ? "request" : "requests"} locked this month
+              — the free plan covers 5.
             </span>
           </div>
           <form action={upgradeToProAction}>
-            <Button type="submit" size="sm">
-              Upgrade na Pro
+            <Button type="submit" variant="lime" size="sm">
+              Upgrade to Pro
             </Button>
           </form>
         </div>
       ) : null}
 
       {rows.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-dashed border-border/70 px-6 py-16 text-center">
+        <div className="mt-6 rounded-lg border border-dashed border-border/70 px-6 py-16 text-center">
           <p className="font-medium">
-            {showArchived ? "Arhiva je prazna" : "Još nema zahteva"}
+            {showArchived ? "Archive is empty" : "No requests yet"}
           </p>
           {!showArchived ? (
             <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted-foreground">
-              Podeli link iznad sa klijentima — prijave se pojavljuju ovde.
+              Share the link above with clients — submissions show up here.
             </p>
           ) : null}
         </div>
@@ -108,7 +109,7 @@ export default async function DashboardPage({
               <li key={b.id}>
                 <Link
                   href={`/dashboard/${b.id}`}
-                  className="group flex items-center gap-4 rounded-xl border border-border/60 bg-card px-4 py-3.5 transition-colors hover:border-border hover:bg-secondary/40"
+                  className="group flex items-center gap-4 rounded-lg border border-border/60 bg-card px-4 py-3.5 transition-colors hover:border-border hover:bg-secondary/40"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
@@ -153,7 +154,7 @@ function Tab({
       className={cn(
         "-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors",
         active
-          ? "border-accent-amber text-foreground"
+          ? "border-accent-lime text-foreground"
           : "border-transparent text-muted-foreground hover:text-foreground",
       )}
     >
