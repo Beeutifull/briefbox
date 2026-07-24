@@ -56,6 +56,20 @@ const SEED_BRIEFS: SeedBrief[] = [
     status: "accepted",
     archived: true,
   },
+  {
+    clientName: "Petar Kostić",
+    clientEmail: "petar@primer.rs",
+    rawRequest:
+      "Email newsletter šablon + setup u Mailchimp-u. Budžet 300 EUR.",
+    status: "new",
+  },
+  {
+    clientName: "Milica Savić",
+    clientEmail: "milica@primer.rs",
+    rawRequest:
+      "Prezentacija za investitore, 12 slajdova, dizajn + copywriting. Rok 3 nedelje.",
+    status: "new",
+  },
 ];
 
 async function main() {
