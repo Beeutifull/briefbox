@@ -39,7 +39,7 @@ export async function runStructuredCompletion(params: {
       ],
       tool_choice: { type: "tool", name: params.tool.name },
     },
-    { timeout: params.timeoutMs },
+    { timeout: params.timeoutMs, maxRetries: 0 },
   );
 
   const toolUse = response.content.find((b) => b.type === "tool_use");

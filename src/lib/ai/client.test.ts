@@ -37,4 +37,17 @@ describe("runStructuredCompletion", () => {
     createMock.mockRejectedValue(new Error("timeout"));
     await expect(runStructuredCompletion(params)).rejects.toThrow(/timeout/);
   });
+
+  it("prosleđuje strict tool, forsiran tool_choice, thinking:disabled i timeout+maxRetries:0", async () => {
+    createMock.mockResolvedValue({ content: [{ type: "tool_use", name: "t", input: { scope: "x" } }] });
+    await runStructuredCompletion(params);
+    const [body, opts] = createMock.mock.calls[0] as [Record<string, unknown>, Record<string, unknown>];
+    const [tool] = body.tools as Array<{ strict: boolean }>;
+    expect(body.model).toBe(params.model);
+    expect(tool?.strict).toBe(true);
+    expect(body.tool_choice).toEqual({ type: "tool", name: params.tool.name });
+    expect(body.thinking).toEqual({ type: "disabled" });
+    expect(opts.timeout).toBe(params.timeoutMs);
+    expect(opts.maxRetries).toBe(0);
+  });
 });
