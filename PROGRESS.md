@@ -8,8 +8,18 @@
 - Urađeno u ink. 1: shadcn/lucide app-shell; slugify + resolveUniqueSlug (unit-testirani);
   createOrgForUser/getOrgForUser (org+membership+free sub, ručno verifikovano na PG-u);
   onboarding (ime studija → org+slug) + gate; dashboard skelet (empty state + javni share link)
-- Sledeće: ink. 2 (brief detalj/statusi/arhiva/seed) → 3 (javni intake /b/[slug]) →
-  4 (AI strukturiranje, stub) → 5 (gating/paywall) → connect faza (pravi ključevi + deploy + Loom)
+- STRATEŠKI ZAOKRET (sesija 4): pozicioniranje pomereno sa „$15k/21 dan MVP" na
+  „AI rescue / poslednjih 20%"; nova ICP (founder zaglavljen sa AI-napravljenim MVP-om);
+  ulaz audit→fix; Briefbox postaje BEFORE/AFTER demo za Loom, ne proizvod za prodaju.
+  Build inkrementi ispod se nastavljaju, ali sada kao dokazni materijal. Detalji: KONTEKST.md
+- AI STUB / DEMO MODE inkrement GOTOV (sesija 5, SDD 3 taska + fix, final review clean):
+  `AI_MODE=stub` default → nula Anthropic tokena tokom review-a demoa; stub izvodi strukturu
+  iz unosa; `structureBrief` router (stub radi, live baca do ink.4); .env.example ažuran.
+  Merguje se u main sa ink. 1 (25/25 testova zeleno).
+- Sledeće: ink. 2 (brief detalj/statusi/arhiva/seed — seed koristi stubStructuredBrief) →
+  3 (javni intake /b/[slug]) → 4 (AI live wrapper: lib/ai/client.ts + Claude Sonnet, uz stub već gotov) →
+  5 (gating/paywall) → connect faza (pravi ključevi + deploy + Loom);
+  paralelno: 8-nedeljni instrumentovan GTM plan (audit→fix, nedeljni signali, tačke odluke)
 - Otvoreno: shadcn base=`radix/nova` (potvrditi branding); ruta `/b/[slug]` još ne postoji
   (link 404 do ink. 3); deferred minor tech-debt (TOCTOU slug, try/catch u onboarding action);
   Coolify/Hetzner PG string · Google OAuth · Resend · Vercel · Anthropic · Stripe · Upstash
@@ -24,6 +34,29 @@
 - Sledeće: ...
 - Otvoreno: ...
 -->
+
+## [2026-07-24] Sesija 5
+
+- Urađeno: AI stub / demo mode (brainstorming → spec → plan → SDD 3 taska + final-review fix).
+  `aiMode()` env prekidač (lib/ai, default stub), `stubStructuredBrief` (deterministički iz unosa),
+  `structureBrief` router (features/briefs). Cilj: review demoa ne troši Anthropic tokene.
+  Final review našao i bug u regexu (proždirao vodeće cifre "3 banera") → popravljen `stripListMarker`
+  helperom + regresioni testovi. 25/25 testova, tsc+eslint clean. Spec/plan u docs/superpowers/.
+- Sledeće: merge u main; pa ink. 2 (brief detalj/statusi/arhiva/seed).
+- Otvoreno: live wrapper (lib/ai/client.ts) + Claude poziv tek u ink. 4; live-error bez code/cause.
+
+## [2026-07-23] Sesija 4 (strateška — bez koda)
+
+- Urađeno: repozicioniranje modela — sa „$15k/21 dan production-grade MVP"
+  (aktivnost, komoditet, bol≠budžet) na „AI rescue / poslednjih 20%" (ishod,
+  svež prostor). Nova ICP: founder koji je MVP napravio AI alatom i udario u zid.
+  Ulaz = audit→fix (stackabilno), $15k MVP → up-market/kasnije. Kanal = zajednice
+  gde se bol sam prijavljuje + teardown sadržaj. Ažurirani KONTEKST.md, SPEC.md
+  (svrha demoa), IDEAS.md.
+- Sledeće: 8-nedeljni instrumentovan GTM plan (offer audit→fix, nedeljni signali,
+  tačke odluke); reframe landing poruke; Briefbox Loom kao before/after.
+- Otvoreno: tačan pricing audit/fix · koliko sati nedeljno · koje 2–3 zajednice
+  prve · da li Briefbox ostaje demo ili se pravi poseban „rescue" demo.
 
 ## [2026-07-23] Sesija 3
 

@@ -3,64 +3,101 @@
 
 # KONTEKST.md — biznis kontekst projekta (sažetak, jul 2026)
 
-Ovaj repo je demo za "Production-Grade MVP Studio" — solo servis Nemanje
-(senior frontend, Beograd, ex-Sportradar). Ovde je sažetak strategije da svaka
-sesija/saradnik razume ŠIRU sliku bez čitanja celog istraživanja.
+Ovaj repo je demo za solo servis Nemanje (frontend background, Beograd,
+ex-Sportradar). Ovde je sažetak strategije da svaka sesija/saradnik razume ŠIRU
+sliku bez čitanja celog istraživanja.
+
+> **Zaokret (jul 2026, sesija 3).** Pozicioniranje je prebačeno sa generičkog
+> „$15k/21 dan production-grade MVP" na **„AI rescue / poslednjih 20%"**.
+> Razlog: (1) build je AI-jem komoditizovan — nema moat u brzini/kvalitetu
+> kucanja; (2) generička MVP ponuda gađa kupca kome se bol i budžet ne
+> poklapaju (ko ima bol nema para, ko ima para zapošljava tim); (3) rescue ugao
+> hvata kupca u trenutku kad se bol i budžet POKLAPAJU, u prostoru koji još nije
+> trka ka dnu. Ovo je namerni jednokratni zaokret PRE launcha; dalje se
+> pozicioniranje ne prepravlja bez podataka iz stvarnog GTM-a (vidi Anti-drift).
 
 ## Biznis u jednoj rečenici
 
-Zapadnim non-tech founderima isporučujemo production-grade MVP za 21 dan po
-fiksnoj ceni od $15.000 — "your prototype is your spec".
+Founderu koji je MVP napravio AI alatom (Lovable/Bolt/v0/Cursor/Replit) i udario
+u zid isporučujemo izlaz: aplikaciju dovodimo od „radi u demou" do „može pred
+investitore i prave korisnike" — bez da on dira kod.
 
-## Ponuda
+## Šta kupac zapravo kupuje (ISHOD, ne isporuka)
 
-- P1 Audit postojećeg proizvoda: $1.5–2.5k, 3–5 dana (ulazni proizvod)
-- P2 MVP paket: $15k / 21 dan — 3 core feature-a + auth, Stripe, testovi,
-  deploy, monitoring, 30 dana podrške. 50% avans / 50% isporuka.
-- P3 Add-ons: S $1–1.5k · M $2–3k · L $3.5–5k, isporuka u Fazi 2 posle launcha
-- P4 Faza 2 / retainer: $3–5k mesečno
-- Uvek isti proizvod bez obzira šta klijent donese (ideja / skica / prototip);
-  prototip služi kao spec, kod se piše iznova na našem boilerplate-u, prenose
-  se samo podaci i asseti. Veliki MVP → jezgro u paket, ostalo u Fazu 2.
-- Stack je deo ponude, ne predmet dogovora. Infra uvek na klijentovim nalozima
-  (mi kolaboratori); klijent koji traži svoj AWS/K8s → custom ili ne.
+- **PRE:** prototip puca kad ga pokaže, strah da pusti prave korisnike,
+  zaglavljen, ne zna šta je opasno.
+- **POSLE:** radi pouzdano, sigurno, može pred investitora bez zadržavanja daha,
+  odblokiran i kreće dalje.
+
+Prodaje se olakšanje + sigurnost + kretanje napred — ne stack, ne „21 dan", ne
+„TypeScript strict". Named-enemy hook: **„Vibe-coding ti da demo, ne biznis.
+Poslednjih 20% je gde startapi umiru — i gde AI ne može sam sebe da završi."**
+
+## Ponuda (od ulaza ka gore)
+
+- **ULAZ — Audit / teardown AI aplikacije:** jeftino ili besplatno, nizak rizik
+  za kupca, dokaz kompetencije, gradi poverenje iz nule → prirodno vodi u fix.
+  Rešava „niko ne šalje pare strancu iz prvog kontakta".
+- **CORE — Fix / hardening engagement:** popravka + osiguravanje (auth,
+  plaćanja, security, deploy) do „shippable". Manji, stackabilni poslovi —
+  matematika je „nakupi više gigova", ne „jedna velika prodaja". Skoup se
+  zaključava pre cene (nasleđeni AI kod ume da bude teži od greenfielda).
+- **UP-MARKET (kasnije, posle dokaza):** pun MVP build (bivši $15k/21 dan paket)
+  i Faza 2 / retainer. NIJE vodeća ponuda; tamo se ide kad ima reputacije i
+  case study-ja.
+- **Pricing audit/fix: OTVORENO** — vlasnik odlučuje kad prvi razgovori pokažu
+  spremnost na plaćanje (ne izmišljati brojke unapred).
+
+Moat nije „umem da kodiram" (AI to ravna) nego **znati GDE AI kod puca** — auth,
+plaćanja, security (uvid: „~45% AI koda ranjivo"). Kupac koji je AI-jem napravio
+aplikaciju nije konkurencija AI-ju — on je izvor posla, jer AI ne ume da završi
+ono što je počeo.
 
 ## ICP i bolovi
 
-Non-tech founder, US/UK/EU, tim 1–10: (a) svež pre-seed/seed, (b) bootstrapper
-sa lansiranjem, (c) sam napravio AI prototip i udario u zid.
-Bolovi redom: strah od bacanja novca · runway pritisak · prototip koji se
-raspada · sigurnosna anksioznost (45% AI koda ranjivo) · ne ume da piše spec.
+**Non-tech ili polutehnika founder (US/UK/EU) koji je MVP napravio AI alatom i
+zaglavio pred pravim ciljem.** Precizno:
 
-## Go-to-market
+- ima prototip koji nekako radi → posvećen, prošao fazu ideje, uložio emociju;
+- juri konkretan milestone: prvi plaćeni korisnici, demo za investitore, pilot
+  sa klijentom;
+- aplikacija puca / nesigurna / ne može preko demoa, a sam ne ume da popravi;
+- ima NEŠTO para (rani prihod, mali raise, lični budžet) — bol i budžet mu se
+  poklapaju baš sad: udario u zid, ali još nije digao dovoljno da zaposli tim;
+- emotivno: zaglavljen, anksiozan, malo posramljen, hitno mu treba.
 
-1. Assets prvo (nedelje 1–2): demo (ovaj repo) + Loom "izgrađeno za 5 dana" +
-   landing (tamni hero / papir telo / zelena SAMO na CTA i ceni, grain,
-   scroll reveal expo-out) + Lovable Experts + Contra profili
-2. Outbound (od nedelje 3): 500 filtriranih foundera → 3 mejla / 8 dana sa
-   Loomom → LinkedIn traka → 6–8 poziva/mes → 1–2 ugovora. Infra: poseban
-   domen, 2 inboxa, SPF/DKIM/DMARC, Instantly warmup 14 dana, Apollo,
-   bounce <3%, max 30–40/inbox/dan.
-3. Inbound (kontinuirano, besplatno): 4 stuba sadržaja — dokaz rada /
-   teardowni AI aplikacija / edukacija kupca / sistem iza zavese — na
-   LinkedIn + X (isti artefakt, dva pakovanja); Reddit odgovori ljudima koji
-   već traže pomoć. Plaćeni oglasi TEK posle case study-ja.
+Bolovi: prototip koji se raspada · strah pred investitorom/korisnikom ·
+sigurnosna anksioznost · zaglavljenost (ne može dalje, ne ume sam da reši).
+
+## Go-to-market (kanal koji rešava „nemam mrežu")
+
+ICP se **sam oglašava javno** — ne šalje se hladni mejl naslepo.
+
+1. **Prisustvo gde bol kuka:** Lovable/Bolt Discordovi, r/nocode, r/SaaS, Indie
+   Hackers, X threadovi „moja AI aplikacija se raspala". Odgovaraš, pokažeš da
+   umeš da rešiš → najtoplije hladno dopiranje koje postoji.
+2. **Sadržaj = motor i za kredibilitet i za lidove:** teardown serija „tipična
+   AI-napravljena aplikacija ima ovih 5 opasnih rupa — evo ih zatvorenih". LinkedIn
+   + X (isti artefakt, dva pakovanja). Briefbox demo/Loom se reframuje iz „gle
+   kako brzo pravim" u **BEFORE/AFTER dokaz** te ekspertize.
+3. **Outbound (sekundarno, kasnije):** topli/ciljani, tek kad sadržaj zagreje.
+   Stara mašina (500 foundera / hladni mejl / Instantly / Apollo) je sekundarna,
+   ne vodeća.
 
 ## Prodajni proces
 
-Intro poziv 30 min (10 pitanja → 5 dijagnoza → ponuda u 2 rečenice → tišina)
-→ predlog na 1 strani istog dana → CRISP-lite: mi popunimo mini-spec, klijent
-ispravlja → kickoff Dan 1 (spec se zaključava; izmene = Faza 2) → nedeljni
-demo petkom → launch dan 21 → handoff + 30 dana podrške.
-Prigovori: "skupo" → agencija $40–60k/kvartal · "mogu sam sa AI" → auth,
-plaćanja i security su gde AI alati padaju · "razmisliću" → predlog + follow-up 3 dana.
+Audit prvo (nizak rizik) → pokažeš konkretne rupe → ponuda za fix u 1-2 rečenice
+→ tišina. Skoup fix-a zaključan pre cene.
+Prigovori: „mogu sam sa AI" → baš si i pao jer AI ne završi poslednjih 20% ·
+„skupo" → koliko te košta da ostaneš polomljen pred investitorom · „razmisliću"
+→ audit nalaz + follow-up 3 dana.
 
 ## Proces gradnje
 
-Claude Code kuca, vlasnik režira: plan → agent → kapije (TS strict, lint,
-test, CI) → revizija diff-a (≤10 min) → merge. Kritični moduli (auth, Stripe,
-gating ≈ 20% koda) linija-po-linija. Novi razgovor po celini rada;
-kontinuitet čuvaju SPEC.md + CLAUDE.md + PROGRESS.md, ne chat istorija.
+Claude Code kuca, vlasnik režira: plan → agent → kapije (TS strict, lint, test,
+CI) → revizija diff-a (≤10 min) → merge. Kritični moduli (auth, plaćanja,
+security) linija-po-linija. Novi razgovor po celini rada; kontinuitet čuvaju
+SPEC.md + CLAUDE.md + PROGRESS.md, ne chat istorija.
 
 ## Saradnici (status jul 2026)
 
@@ -75,19 +112,24 @@ kontinuitet čuvaju SPEC.md + CLAUDE.md + PROGRESS.md, ne chat istorija.
 
 ## Finansije i pravno
 
-Cilj: 10k €/mes profita (1–2 isporuke mesečno). Budžet rizika < 400 €
-(domen, inboxi, Instantly, Apollo). Kill: 8 nedelja + 500 kontakata + nula
-kvalifikovanih razgovora → gasi se. Paušal (62.01, ~48k RSD/mes) se otvara
-na okidač "prvi ozbiljan poziv zakazan" (7–10 dana do spremnosti); limit 6M
-RSD/god → knjige/DOO kasnije. US LLC / poreske egzotike: ne (srpski rezident
+Cilj: 10k €/mes profita. **Model prihoda po zaokretu:** više manjih audit/fix
+gigova koji se nakupljaju (ne 1–2 velike isporuke mesečno) — tačan miks i
+pricing OTVORENO dok prvi klijenti ne pokažu brojke. Budžet rizika < 400–500 €
+(domen, inboxi, alati) za prvi ~2-mesečni test. Kill: ~8 nedelja aktivnog,
+merenog GTM-a bez ijednog kvalifikovanog razgovora → menjaj pristup ili gasi
+(odluka po nedeljnim signalima, ne po osećaju). Paušal (62.01, ~48k RSD/mes) se
+otvara na okidač „prvi ozbiljan poziv/klijent" (7–10 dana do spremnosti); limit
+6M RSD/god → knjige/DOO kasnije. US LLC / poreske egzotike: ne (srpski rezident
 plaća ovde; paušal je već ~4–5% efektivno). Vlasnik trenutno u radnom odnosu:
-LinkedIn tiho (lični projekat, bez "hire me") do prvog ugovora; proveriti
+LinkedIn tiho (lični projekat, bez „hire me") do prvog ugovora; proveriti
 klauzule o dopunskom radu.
 
 ## Anti-drift pravila (najvažnija sekcija)
 
-Demo = 5 dana · pipeline = 1 vikend · v1 ide u pogon kakav je · ponuda i cena
-se ne diraju do prvog klijenta · promene samo na nedeljnom pregledu brojki ·
-nova ideja → IDEAS.md · definicija spremnosti = checklist, ne osećaj.
-Istorijski obrazac vlasnika: entuzijazam u istraživanju, pad pri egzekuciji —
-svaki saradnik i svaka sesija treba da gura ka SLANJU, ne ka doterivanju.
+Test = 2 meseca / < 500 € · GTM se meri nedeljno (leading signali), ne na kraju ·
+pozicioniranje se NE prepravlja bez podataka iz stvarnog GTM-a (jedan zaokret je
+urađen sesije 3, sledeći tek na osnovu brojki) · nova ideja → IDEAS.md ·
+definicija spremnosti = checklist, ne osećaj. Istorijski obrazac vlasnika:
+entuzijazam u istraživanju, pad pri egzekuciji — svaki saradnik i svaka sesija
+treba da gura ka SLANJU (prvi audit, prvi post, prvi razgovor), ne ka doterivanju
+plana.

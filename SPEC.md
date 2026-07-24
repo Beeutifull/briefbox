@@ -2,7 +2,11 @@
 
 ## Svrha (NIJE proizvod za tržište)
 
-1. Dokaz brzine: production SaaS za 5 radnih dana → Loom video za prodaju
+Demo je marketinški dokaz za pozicioniranje „AI rescue / poslednjih 20%"
+(vidi KONTEKST.md) — NIJE proizvod na prodaju i NIJE dokaz brzine radi brzine.
+
+1. Before/after dokaz kvaliteta: „ovako izgleda AI-napravljena aplikacija
+   dovedena u red" → hrani Loom i teardown sadržaj koji nosi GTM
 2. Izvor boilerplate-a: generično se posle vadi u template repo
 3. Javni primer kvaliteta: živ URL + repo kao portfolio
 
