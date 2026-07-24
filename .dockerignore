@@ -1,0 +1,25 @@
+# Build/scratch — Docker gradi iz čistog konteksta
+node_modules
+.next
+.git
+.gitignore
+
+# Tajne i lokalno okruženje — nikad u image
+.env
+.env.*
+!.env.example
+
+# Radni/agent fajlovi i dokumentacija — ne trebaju u produkcionom image-u
+.superpowers
+docs
+*.log
+.DS_Store
+
+# Testovi/config koji ne utiču na runtime (build ih ne koristi u standalone)
+**/*.test.ts
+**/*.integration.test.ts
+vitest.config.ts
+vitest.setup.ts
+
+# NAPOMENA: drizzle/ (SQL + meta) i scripts/ (migrate.mjs) NAMERNO ostaju —
+# potrebni su za migracije pri startu.
