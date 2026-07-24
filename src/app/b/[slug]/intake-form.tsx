@@ -35,9 +35,11 @@ export function IntakeForm({ slug }: { slug: string }) {
       />
       <Input name="deadline" placeholder="Rok (opciono)" />
       <Input name="budget" placeholder="Budžet (opciono)" />
-      {/* Honeypot: skriveno od ljudi, botovi ga popunjavaju. */}
+      {/* Honeypot: skriveno od ljudi, botovi ga popunjavaju.
+          Nestandardan naziv (ne "company"/"organization") da autofill
+          menadžeri slučajno ne popune polje legitimnom korisniku. */}
       <input
-        name="company"
+        name="hp_field"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"

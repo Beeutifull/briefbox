@@ -13,7 +13,7 @@ export async function submitIntakeAction(
   // TODO(connect): Upstash rate limit po IP/slug pre obrade.
 
   // Honeypot: tiho "uspeh", bez kreiranja (ne odaj botu).
-  if (honeypotTripped(formData.get("company"))) {
+  if (honeypotTripped(formData.get("hp_field"))) {
     return { success: true };
   }
 
@@ -28,9 +28,13 @@ export async function submitIntakeAction(
     return { error: "Proveri polja: ime, ispravan email i opis su obavezni." };
   }
 
-  const created = await createIntakeBrief(slug, parsed.data);
-  if (!created) {
-    return { error: "Ovaj link ne postoji." };
+  try {
+    const created = await createIntakeBrief(slug, parsed.data);
+    if (!created) {
+      return { error: "Ovaj link ne postoji." };
+    }
+    return { success: true };
+  } catch {
+    return { error: "Došlo je do greške, pokušaj ponovo." };
   }
-  return { success: true };
 }
