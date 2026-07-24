@@ -50,6 +50,8 @@ export const briefs = pgTable(
     rawRequest: text("raw_request").notNull(),
     // Null until AI structuring succeeds; UI falls back to rawRequest.
     structured: jsonb("structured").$type<StructuredBrief>(),
+    // null = aktivan; postavljanje = arhiviran. Nezavisno od `status`.
+    archivedAt: timestamp("archived_at"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
   },
