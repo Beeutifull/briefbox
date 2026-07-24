@@ -21,11 +21,17 @@
   u SQL WHERE (+integracioni testovi); detalj /dashboard/[id] (sirovo vs strukturirano) + status/arhiva
   akcije; lista linkovi+badge+arhiva toggle; seed reset-safe demo nalog (demo@briefbox.app/demo-briefbox-2026).
   E2e smoke prošao. Merguje se u main + push.
-- Sledeće: ink. 3 (javni intake /b/[slug]) → 4 (AI live wrapper: lib/ai/client.ts + Claude Sonnet,
-  uz stub već gotov) → 5 (gating/paywall) → connect faza (pravi ključevi + deploy + Loom);
+- INK. 3 GOTOV (sesija 7, SDD 4 taska + final-review fix, review clean, 45 testova):
+  getOrgBySlug; intake Zod šema + honeypot; createIntakeBrief (org po slug + structureBrief stub);
+  javna ruta /b/[slug] (van (app), bez auth) + forma + server action. Honeypot autofill-safe (hp_field).
+  E2e smoke: /b/demo-studio 200, /b/ne-postoji 404. Rate-limit/email izostavljeni (TODO connect).
+  Gasi 404 na dashboard share link-u. Merguje se u main + push.
+- Sledeće: ink. 4 (AI live wrapper: lib/ai/client.ts + Claude Sonnet, uz stub već gotov) →
+  5 (gating/paywall) → connect faza (pravi ključevi + deploy + Loom);
   paralelno: 8-nedeljni instrumentovan GTM plan (audit→fix, nedeljni signali, tačke odluke)
-- Otvoreno: shadcn base=`radix/nova` (potvrditi branding); ruta `/b/[slug]` još ne postoji
-  (share link 404 do ink. 3); deferred tech-debt: TOCTOU slug, try/catch u onboarding action;
+- Otvoreno: shadcn base=`radix/nova` (potvrditi branding);
+  RATE-LIMIT javnog intake-a izostavljen (honeypot jedina zaštita) — Must-fix pre javne ekspozicije (connect);
+  deferred tech-debt: TOCTOU slug, try/catch u onboarding action;
   ink.2 minor — CI ne testira autorizacionu WHERE granu (skipIf bez .env.local; input-guard SE testira);
   Button/Badge globalno "use client"; seed orphan edge (suffiksiran slug);
   Coolify/Hetzner PG string · Google OAuth · Resend · Vercel · Anthropic · Stripe · Upstash
@@ -41,6 +47,16 @@
 - Sledeće: ...
 - Otvoreno: ...
 -->
+
+## [2026-07-24] Sesija 7
+
+- Urađeno: Ink. 3 javni intake (brainstorming → spec → plan → SDD 4 taska + final-review fix).
+  getOrgBySlug, intake Zod šema + honeypot, createIntakeBrief (structureBrief stub), javna ruta
+  /b/[slug] (van (app), bez auth) + forma + server action. Final review: honeypot "company" →
+  autofill rizik (tiho izgubljen lead) → preimenovan u hp_field + try/catch. 45/45 testova, e2e smoke.
+  Mergovano u main + push. (Task 4 implementer subagent pao na API grešci posle commita — controller verifikovao.)
+- Sledeće: ink. 4 (AI live wrapper).
+- Otvoreno: rate-limit javnog intake-a (TODO connect) — Must-fix pre javne ekspozicije. Repo je PNPM.
 
 ## [2026-07-24] Sesija 6
 
