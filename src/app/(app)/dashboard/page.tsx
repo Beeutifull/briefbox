@@ -2,25 +2,25 @@ import { and, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Lock } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Lock, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { getAuth } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { getOrgForUser } from "@/lib/org";
 import { briefs } from "@/features/briefs/schema";
-import { statusLabel } from "@/features/briefs/status";
+import { StatusBadge } from "@/features/briefs/status-badge";
 import { getLockInfo } from "@/features/briefs/gating";
-import { SignOutButton } from "./sign-out-button";
 import { ShareLink } from "./share-link";
 import { upgradeToProAction } from "./actions";
 
-// Always per-user — never prerendered.
 export const dynamic = "force-dynamic";
 
-// Authoritative session check (DB-backed) — the proxy only does an
-// optimistic cookie check. `headers()` comes first so the dynamic bail-out
-// happens before auth (and its DB client) initializes.
+const fmtDate = (d: Date) =>
+  new Intl.DateTimeFormat("sr-RS", { day: "numeric", month: "short" }).format(
+    d,
+  );
+
 export default async function DashboardPage({
   searchParams,
 }: {
@@ -34,7 +34,6 @@ export default async function DashboardPage({
   if (!org) redirect("/onboarding");
 
   const { lockedIds } = await getLockInfo(org.id);
-
   const { archived } = await searchParams;
   const showArchived = archived === "1";
 
@@ -53,35 +52,35 @@ export default async function DashboardPage({
   const publicUrl = `${base}/b/${org.slug}`;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">{org.name}</h1>
-        <SignOutButton />
-      </div>
-      <div className="mt-4">
+    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Zahtevi</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Prijave klijenata iz tvog javnog linka.
+          </p>
+        </div>
         <ShareLink url={publicUrl} />
       </div>
 
-      <div className="mt-6 flex gap-4 text-sm">
-        <Link
-          href="/dashboard"
-          className={!showArchived ? "font-medium" : "text-muted-foreground"}
-        >
+      <div className="mt-7 flex gap-1 border-b border-border/60">
+        <Tab href="/dashboard" active={!showArchived}>
           Aktivni
-        </Link>
-        <Link
-          href="/dashboard?archived=1"
-          className={showArchived ? "font-medium" : "text-muted-foreground"}
-        >
+        </Tab>
+        <Tab href="/dashboard?archived=1" active={showArchived}>
           Arhiva
-        </Link>
+        </Tab>
       </div>
 
       {lockedIds.size > 0 ? (
-        <div className="mt-4 flex items-center justify-between rounded-lg border border-amber-300 bg-amber-50 p-4">
-          <p className="text-sm">
-            {lockedIds.size} zahteva zaključano ovog meseca (free limit: 5).
-          </p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent-amber/30 bg-accent-amber/[0.06] px-4 py-3.5">
+          <div className="flex items-center gap-2.5 text-sm">
+            <Lock className="size-4 text-accent-amber" />
+            <span>
+              <span className="font-medium">{lockedIds.size}</span> zahteva
+              zaključano ovog meseca — free plan pokriva 5.
+            </span>
+          </div>
           <form action={upgradeToProAction}>
             <Button type="submit" size="sm">
               Upgrade na Pro
@@ -91,39 +90,74 @@ export default async function DashboardPage({
       ) : null}
 
       {rows.length === 0 ? (
-        <div className="mt-10 rounded-lg border border-dashed p-10 text-center">
+        <div className="mt-6 rounded-xl border border-dashed border-border/70 px-6 py-16 text-center">
           <p className="font-medium">
             {showArchived ? "Arhiva je prazna" : "Još nema zahteva"}
           </p>
           {!showArchived ? (
-            <p className="mt-1 text-sm text-muted-foreground">
-              Podeli link iznad — prijave se pojavljuju ovde.
+            <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted-foreground">
+              Podeli link iznad sa klijentima — prijave se pojavljuju ovde.
             </p>
           ) : null}
         </div>
       ) : (
-        <ul className="mt-6 space-y-2">
-          {rows.map((b) => (
-            <li key={b.id}>
-              <Link
-                href={`/dashboard/${b.id}`}
-                className="flex items-center justify-between rounded border p-3 hover:bg-accent"
-              >
-                <span>{b.clientName}</span>
-                <span className="flex items-center gap-2">
-                  {lockedIds.has(b.id) ? (
-                    <Lock
-                      className="h-4 w-4 text-muted-foreground"
-                      aria-label="Zaključano"
-                    />
-                  ) : null}
-                  <Badge>{statusLabel(b.status)}</Badge>
-                </span>
-              </Link>
-            </li>
-          ))}
+        <ul className="mt-5 space-y-2">
+          {rows.map((b) => {
+            const locked = lockedIds.has(b.id);
+            return (
+              <li key={b.id}>
+                <Link
+                  href={`/dashboard/${b.id}`}
+                  className="group flex items-center gap-4 rounded-xl border border-border/60 bg-card px-4 py-3.5 transition-colors hover:border-border hover:bg-secondary/40"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="truncate font-medium">
+                        {b.clientName}
+                      </span>
+                      {locked ? (
+                        <Lock className="size-3.5 shrink-0 text-muted-foreground" />
+                      ) : null}
+                    </div>
+                    <p className="mt-0.5 truncate text-sm text-muted-foreground">
+                      {b.rawRequest}
+                    </p>
+                  </div>
+                  <span className="hidden text-xs text-muted-foreground sm:inline">
+                    {fmtDate(b.createdAt)}
+                  </span>
+                  <StatusBadge status={b.status} />
+                  <ArrowUpRight className="size-4 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </main>
+  );
+}
+
+function Tab({
+  href,
+  active,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors",
+        active
+          ? "border-accent-amber text-foreground"
+          : "border-transparent text-muted-foreground hover:text-foreground",
+      )}
+    >
+      {children}
+    </Link>
   );
 }

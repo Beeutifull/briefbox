@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
+import { Button } from "@/components/ui/button";
 
 export function SignOutButton() {
   const router = useRouter();
@@ -13,12 +14,8 @@ export function SignOutButton() {
   }
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="rounded border px-3 py-1.5 text-sm"
-    >
-      Sign out
-    </button>
+    <Button type="button" variant="ghost" size="sm" onClick={onClick}>
+      Odjava
+    </Button>
   );
 }
