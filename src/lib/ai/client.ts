@@ -17,7 +17,11 @@ function getClient(): Anthropic {
 export async function runStructuredCompletion(params: {
   system: string;
   userPrompt: string;
-  tool: { name: string; description: string; inputSchema: Record<string, unknown> };
+  tool: {
+    name: string;
+    description: string;
+    inputSchema: Record<string, unknown>;
+  };
   model: string;
   timeoutMs: number;
   maxTokens?: number;

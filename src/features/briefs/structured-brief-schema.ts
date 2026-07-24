@@ -12,11 +12,12 @@ export const structuredBriefSchema = z.object({
 });
 
 // Compile-time provera da Zod oblik === StructuredBrief (bez runtime efekta).
-type _Check = z.infer<typeof structuredBriefSchema> extends StructuredBrief
-  ? StructuredBrief extends z.infer<typeof structuredBriefSchema>
-    ? true
-    : never
-  : never;
+type _Check =
+  z.infer<typeof structuredBriefSchema> extends StructuredBrief
+    ? StructuredBrief extends z.infer<typeof structuredBriefSchema>
+      ? true
+      : never
+    : never;
 const _assert: _Check = true;
 void _assert;
 

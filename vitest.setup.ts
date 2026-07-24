@@ -9,7 +9,11 @@ if (existsSync(envPath)) {
     const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
     const key = match?.[1];
     const value = match?.[2];
-    if (key !== undefined && value !== undefined && process.env[key] === undefined) {
+    if (
+      key !== undefined &&
+      value !== undefined &&
+      process.env[key] === undefined
+    ) {
       process.env[key] = value.replace(/^["']|["']$/g, "");
     }
   }

@@ -62,12 +62,16 @@ describe("structureBrief live grana", () => {
   it("fallback na stub kad AI poziv baci", async () => {
     process.env.AI_MODE = "live";
     runMock.mockRejectedValue(new Error("timeout"));
-    await expect(structureBrief(input)).resolves.toEqual(stubStructuredBrief(input));
+    await expect(structureBrief(input)).resolves.toEqual(
+      stubStructuredBrief(input),
+    );
   });
 
   it("fallback na stub kad je AI izlaz malformed", async () => {
     process.env.AI_MODE = "live";
     runMock.mockResolvedValue({ scope: "nema ostalo" });
-    await expect(structureBrief(input)).resolves.toEqual(stubStructuredBrief(input));
+    await expect(structureBrief(input)).resolves.toEqual(
+      stubStructuredBrief(input),
+    );
   });
 });

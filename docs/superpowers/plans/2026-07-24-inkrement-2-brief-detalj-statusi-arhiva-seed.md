@@ -24,10 +24,12 @@
 ### Task 1: Schema — `archivedAt` + migracija
 
 **Files:**
+
 - Modify: `src/features/briefs/schema.ts`
 - Create (generated): `drizzle/0002_*.sql`
 
 **Interfaces:**
+
 - Produces: kolona `briefs.archivedAt` (`timestamp`, nullable) — `null` = aktivan.
 
 - [ ] **Step 1: Dodaj kolonu u schema.ts**
@@ -63,10 +65,12 @@ git commit -m "feat(briefs): archivedAt column + migration"
 ### Task 2: Status srpske labele (čista funkcija, TDD)
 
 **Files:**
+
 - Create: `src/features/briefs/status.ts`
 - Test: `src/features/briefs/status.test.ts`
 
 **Interfaces:**
+
 - Consumes: `briefStatus` enum iz `@/features/briefs/schema`
 - Produces:
   - `type BriefStatus = "new" | "negotiating" | "accepted" | "rejected"`
@@ -155,12 +159,14 @@ git commit -m "feat(briefs): Serbian status labels (pure)"
 ### Task 3: Domenske query/mutacije + autorizacija (+ integracioni testovi)
 
 **Files:**
+
 - Create: `src/features/briefs/queries.ts`
 - Create: `src/features/briefs/queries.integration.test.ts`
 - Create: `vitest.setup.ts`
 - Modify: `vitest.config.ts` (dodaj `setupFiles`)
 
 **Interfaces:**
+
 - Consumes: `getDb` (`@/lib/db`), `briefs` (`@/features/briefs/schema`), `BriefStatus` (`@/features/briefs/status`)
 - Produces:
   - `type Brief = typeof briefs.$inferSelect`
@@ -218,71 +224,76 @@ import {
 } from "@/features/briefs/queries";
 
 // Radi samo kad je DATABASE_URL prisutan (lokalni briefbox-test-pg).
-describe.skipIf(!process.env.DATABASE_URL)("briefs queries (integration)", () => {
-  const db = getDb();
-  const suffix = "itest-" + process.pid;
-  let orgAId = "";
-  let orgBId = "";
-  let briefId = "";
+describe.skipIf(!process.env.DATABASE_URL)(
+  "briefs queries (integration)",
+  () => {
+    const db = getDb();
+    const suffix = "itest-" + process.pid;
+    let orgAId = "";
+    let orgBId = "";
+    let briefId = "";
 
-  beforeAll(async () => {
-    const [a] = await db
-      .insert(orgs)
-      .values({ name: "A " + suffix, slug: "a-" + suffix })
-      .returning({ id: orgs.id });
-    const [b] = await db
-      .insert(orgs)
-      .values({ name: "B " + suffix, slug: "b-" + suffix })
-      .returning({ id: orgs.id });
-    if (!a || !b) throw new Error("seed orgs failed");
-    orgAId = a.id;
-    orgBId = b.id;
-    const [brief] = await db
-      .insert(briefs)
-      .values({
-        orgId: orgAId,
-        clientName: "Test Klijent",
-        clientEmail: "test@example.com",
-        rawRequest: "Treba mi sajt.",
-      })
-      .returning({ id: briefs.id });
-    if (!brief) throw new Error("seed brief failed");
-    briefId = brief.id;
-  });
+    beforeAll(async () => {
+      const [a] = await db
+        .insert(orgs)
+        .values({ name: "A " + suffix, slug: "a-" + suffix })
+        .returning({ id: orgs.id });
+      const [b] = await db
+        .insert(orgs)
+        .values({ name: "B " + suffix, slug: "b-" + suffix })
+        .returning({ id: orgs.id });
+      if (!a || !b) throw new Error("seed orgs failed");
+      orgAId = a.id;
+      orgBId = b.id;
+      const [brief] = await db
+        .insert(briefs)
+        .values({
+          orgId: orgAId,
+          clientName: "Test Klijent",
+          clientEmail: "test@example.com",
+          rawRequest: "Treba mi sajt.",
+        })
+        .returning({ id: briefs.id });
+      if (!brief) throw new Error("seed brief failed");
+      briefId = brief.id;
+    });
 
-  afterAll(async () => {
-    await db.delete(orgs).where(inArray(orgs.id, [orgAId, orgBId]));
-  });
+    afterAll(async () => {
+      await db.delete(orgs).where(inArray(orgs.id, [orgAId, orgBId]));
+    });
 
-  it("vraća brief vlasniku", async () => {
-    const b = await getBriefForOrg(briefId, orgAId);
-    expect(b?.id).toBe(briefId);
-  });
+    it("vraća brief vlasniku", async () => {
+      const b = await getBriefForOrg(briefId, orgAId);
+      expect(b?.id).toBe(briefId);
+    });
 
-  it("odbija tuđi org (autorizacija)", async () => {
-    expect(await getBriefForOrg(briefId, orgBId)).toBeNull();
-  });
+    it("odbija tuđi org (autorizacija)", async () => {
+      expect(await getBriefForOrg(briefId, orgBId)).toBeNull();
+    });
 
-  it("vraća null za nepostojeći brief", async () => {
-    expect(
-      await getBriefForOrg("00000000-0000-0000-0000-000000000000", orgAId),
-    ).toBeNull();
-  });
+    it("vraća null za nepostojeći brief", async () => {
+      expect(
+        await getBriefForOrg("00000000-0000-0000-0000-000000000000", orgAId),
+      ).toBeNull();
+    });
 
-  it("updateBriefStatus menja status vlasniku, odbija tuđeg", async () => {
-    expect(await updateBriefStatus(briefId, orgBId, "accepted")).toBe(false);
-    expect(await updateBriefStatus(briefId, orgAId, "accepted")).toBe(true);
-    const b = await getBriefForOrg(briefId, orgAId);
-    expect(b?.status).toBe("accepted");
-  });
+    it("updateBriefStatus menja status vlasniku, odbija tuđeg", async () => {
+      expect(await updateBriefStatus(briefId, orgBId, "accepted")).toBe(false);
+      expect(await updateBriefStatus(briefId, orgAId, "accepted")).toBe(true);
+      const b = await getBriefForOrg(briefId, orgAId);
+      expect(b?.status).toBe("accepted");
+    });
 
-  it("setBriefArchived postavlja i čisti archivedAt", async () => {
-    expect(await setBriefArchived(briefId, orgAId, true)).toBe(true);
-    expect((await getBriefForOrg(briefId, orgAId))?.archivedAt).not.toBeNull();
-    expect(await setBriefArchived(briefId, orgAId, false)).toBe(true);
-    expect((await getBriefForOrg(briefId, orgAId))?.archivedAt).toBeNull();
-  });
-});
+    it("setBriefArchived postavlja i čisti archivedAt", async () => {
+      expect(await setBriefArchived(briefId, orgAId, true)).toBe(true);
+      expect(
+        (await getBriefForOrg(briefId, orgAId))?.archivedAt,
+      ).not.toBeNull();
+      expect(await setBriefArchived(briefId, orgAId, false)).toBe(true);
+      expect((await getBriefForOrg(briefId, orgAId))?.archivedAt).toBeNull();
+    });
+  },
+);
 ```
 
 - [ ] **Step 4: Pokreni — mora da padne**
@@ -363,10 +374,12 @@ git commit -m "feat(briefs): org-scoped queries + mutations with authorization (
 ### Task 4: Detalj stranica `/dashboard/[id]` + server actions
 
 **Files:**
+
 - Create: `src/app/(app)/dashboard/[id]/actions.ts`
 - Create: `src/app/(app)/dashboard/[id]/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `getBriefForOrg`, `updateBriefStatus`, `setBriefArchived` (Task 3); `BRIEF_STATUSES`, `statusLabel` (Task 2); `getAuth` (`@/lib/auth`), `getOrgForUser` (`@/lib/org`)
 - Produces: ruta `/dashboard/[id]`; server akcije `updateStatusAction`, `toggleArchiveAction`
 
@@ -527,7 +540,10 @@ export default async function BriefDetailPage({
 
       {/* Akcije */}
       <div className="mt-6 flex flex-wrap items-end gap-4">
-        <form action={updateStatusAction.bind(null, brief.id)} className="flex items-end gap-2">
+        <form
+          action={updateStatusAction.bind(null, brief.id)}
+          className="flex items-end gap-2"
+        >
           <label className="text-sm">
             Status
             <select
@@ -580,9 +596,11 @@ git commit -m "feat(app): brief detail page with status + archive actions (org-a
 ### Task 5: Lista — linkovi, badge, toggle arhive
 
 **Files:**
+
 - Modify: `src/app/(app)/dashboard/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `statusLabel` (Task 2); postojeći `briefs`, `getOrgForUser`, `getDb`
 - Produces: lista sa linkovima ka detalju, status badge, `?archived=1` toggle
 
@@ -692,10 +710,12 @@ git commit -m "feat(app): dashboard list links to detail, status badge, archive 
 ### Task 6: Seed — kompletan demo nalog
 
 **Files:**
+
 - Create: `scripts/seed.ts`
 - Modify: `package.json` (devDep `tsx` + `seed` script)
 
 **Interfaces:**
+
 - Consumes: `getAuth` (Better Auth `api.signUpEmail`), `createOrgForUser`, `getDb`, `orgs`, `users`, `briefs`, `stubStructuredBrief`
 - Produces: `npm run seed` → demo nalog (login ispisan na kraju)
 
@@ -747,8 +767,7 @@ const SEED_BRIEFS: SeedBrief[] = [
   {
     clientName: "Ana Petrović",
     clientEmail: "ana@primer.rs",
-    rawRequest:
-      "- Logo\n- Vizit karta\n- Memorandum\nBudžet oko 800 EUR.",
+    rawRequest: "- Logo\n- Vizit karta\n- Memorandum\nBudžet oko 800 EUR.",
     status: "negotiating",
   },
   {

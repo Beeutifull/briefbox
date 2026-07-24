@@ -30,7 +30,11 @@ describe("structuredBriefSchema", () => {
   });
 
   it("prihvata null za deadline/budget", () => {
-    const out = structuredBriefSchema.safeParse({ ...valid, deadline: null, budget: null });
+    const out = structuredBriefSchema.safeParse({
+      ...valid,
+      deadline: null,
+      budget: null,
+    });
     expect(out.success).toBe(true);
   });
 });

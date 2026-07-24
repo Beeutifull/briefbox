@@ -37,7 +37,9 @@ Odbačeno: live + cache po hash-u unosa (preterano, i dalje plaća svaki nov uno
   za rešavanje troškova nije na kritičnom putu jer je default stub.)
 - `features/briefs/structure-brief.ts` — DOMENSKO. Jedan ulaz:
   ```ts
-  export async function structureBrief(input: StructureBriefInput): Promise<StructuredBrief>
+  export async function structureBrief(
+    input: StructureBriefInput,
+  ): Promise<StructuredBrief>;
   ```
   - ako `aiMode() === "stub"` → `stubStructuredBrief(input)` (domenska,
     deterministička, nula poziva)

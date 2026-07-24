@@ -20,16 +20,26 @@ describe("intakeSchema", () => {
   });
 
   it("odbija prazno ime i prazan opis", () => {
-    expect(intakeSchema.safeParse({ ...valid, clientName: "  " }).success).toBe(false);
-    expect(intakeSchema.safeParse({ ...valid, rawRequest: "" }).success).toBe(false);
+    expect(intakeSchema.safeParse({ ...valid, clientName: "  " }).success).toBe(
+      false,
+    );
+    expect(intakeSchema.safeParse({ ...valid, rawRequest: "" }).success).toBe(
+      false,
+    );
   });
 
   it("odbija nevalidan email", () => {
-    expect(intakeSchema.safeParse({ ...valid, clientEmail: "nije-email" }).success).toBe(false);
+    expect(
+      intakeSchema.safeParse({ ...valid, clientEmail: "nije-email" }).success,
+    ).toBe(false);
   });
 
   it("zadržava neprazne opcione vrednosti", () => {
-    const r = intakeSchema.safeParse({ ...valid, deadline: "kraj avgusta", budget: "2000 EUR" });
+    const r = intakeSchema.safeParse({
+      ...valid,
+      deadline: "kraj avgusta",
+      budget: "2000 EUR",
+    });
     expect(r.success).toBe(true);
     if (r.success) {
       expect(r.data.deadline).toBe("kraj avgusta");

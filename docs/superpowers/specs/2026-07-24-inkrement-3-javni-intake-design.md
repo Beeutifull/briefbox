@@ -49,11 +49,11 @@ Polja (name atributi): `clientName`, `clientEmail`, `rawRequest` (obavezni),
 
 ```ts
 type IntakeInput = {
-  clientName: string;   // trim, 1..120
-  clientEmail: string;  // email, <=200
-  rawRequest: string;   // trim, 1..5000
-  deadline?: string;    // opcioni, <=200
-  budget?: string;      // opcioni, <=200
+  clientName: string; // trim, 1..120
+  clientEmail: string; // email, <=200
+  rawRequest: string; // trim, 1..5000
+  deadline?: string; // opcioni, <=200
+  budget?: string; // opcioni, <=200
 };
 ```
 
@@ -70,7 +70,7 @@ ulaza.
 2. Zod validacija ostalih polja; neuspeh → `{ error: "..." }`.
 3. `getOrgBySlug(slug)`; `null` → `{ error: "..." }` (link ne postoji).
 4. Kreira brief: `status = "new"`, polja iz forme, `structured =
-   structureBrief({ clientName, rawRequest, deadline, budget })` (AI_MODE=stub →
+structureBrief({ clientName, rawRequest, deadline, budget })` (AI_MODE=stub →
    nula tokena; ink. 4 live daje pravu strukturu istim pozivom).
 5. Vrati `{ success: true }`.
 6. **Rate-limit izostavljen** — `// TODO(connect): Upstash rate limit po IP/slug`

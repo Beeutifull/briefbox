@@ -13,14 +13,17 @@ function stripListMarker(line: string): string {
  * AI poziva. Koristi se kad je AI_MODE=stub (default), pa demo/review ne
  * troši tokene. Nikad ne baca: uvek vrati validan StructuredBrief.
  */
-export function stubStructuredBrief(input: StructureBriefInput): StructuredBrief {
+export function stubStructuredBrief(
+  input: StructureBriefInput,
+): StructuredBrief {
   const raw = input.rawRequest.trim();
 
   // scope = prva rečenica (do . ! ? ili novog reda), fallback ako je prazno
   const firstSentence = stripListMarker(
     raw.split(/(?<=[.!?])\s+|\n+/)[0]?.trim() ?? "",
   );
-  const scope = firstSentence.length > 0 ? firstSentence : "Opis posla nije unet.";
+  const scope =
+    firstSentence.length > 0 ? firstSentence : "Opis posla nije unet.";
 
   // deliverables = očišćene stavke iz nabrajanja/redova; fallback na scope
   const items = raw

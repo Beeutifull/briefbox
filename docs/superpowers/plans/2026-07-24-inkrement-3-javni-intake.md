@@ -25,10 +25,12 @@
 ### Task 1: `getOrgBySlug` (lib/org) + integracioni test
 
 **Files:**
+
 - Modify: `src/lib/org.ts`
 - Create: `src/lib/org.integration.test.ts`
 
 **Interfaces:**
+
 - Consumes: `getDb` (`@/lib/db`), `orgs` (`@/lib/db/schema`)
 - Produces: `getOrgBySlug(slug: string): Promise<{ id: string; name: string; slug: string } | null>`
 
@@ -116,10 +118,12 @@ git commit -m "feat(lib): getOrgBySlug for public intake route"
 ### Task 2: Intake Zod šema + honeypot (features/intake, čisto, TDD)
 
 **Files:**
+
 - Create: `src/features/intake/schema.ts`
 - Test: `src/features/intake/schema.test.ts`
 
 **Interfaces:**
+
 - Consumes: `zod`
 - Produces:
   - `type IntakeInput = { clientName: string; clientEmail: string; rawRequest: string; deadline: string | null; budget: string | null }`
@@ -153,16 +157,26 @@ describe("intakeSchema", () => {
   });
 
   it("odbija prazno ime i prazan opis", () => {
-    expect(intakeSchema.safeParse({ ...valid, clientName: "  " }).success).toBe(false);
-    expect(intakeSchema.safeParse({ ...valid, rawRequest: "" }).success).toBe(false);
+    expect(intakeSchema.safeParse({ ...valid, clientName: "  " }).success).toBe(
+      false,
+    );
+    expect(intakeSchema.safeParse({ ...valid, rawRequest: "" }).success).toBe(
+      false,
+    );
   });
 
   it("odbija nevalidan email", () => {
-    expect(intakeSchema.safeParse({ ...valid, clientEmail: "nije-email" }).success).toBe(false);
+    expect(
+      intakeSchema.safeParse({ ...valid, clientEmail: "nije-email" }).success,
+    ).toBe(false);
   });
 
   it("zadržava neprazne opcione vrednosti", () => {
-    const r = intakeSchema.safeParse({ ...valid, deadline: "kraj avgusta", budget: "2000 EUR" });
+    const r = intakeSchema.safeParse({
+      ...valid,
+      deadline: "kraj avgusta",
+      budget: "2000 EUR",
+    });
     expect(r.success).toBe(true);
     if (r.success) {
       expect(r.data.deadline).toBe("kraj avgusta");
@@ -240,10 +254,12 @@ git commit -m "feat(intake): Zod schema + honeypot helper (pure)"
 ### Task 3: `createIntakeBrief` (features/intake) + integracioni test
 
 **Files:**
+
 - Create: `src/features/intake/create-intake-brief.ts`
 - Create: `src/features/intake/create-intake-brief.integration.test.ts`
 
 **Interfaces:**
+
 - Consumes: `getOrgBySlug` (Task 1), `IntakeInput` (Task 2), `structureBrief` (`@/features/briefs/structure-brief`), `briefs` (`@/features/briefs/schema`), `getDb`
 - Produces: `createIntakeBrief(slug: string, input: IntakeInput): Promise<boolean>` — `true` ako je brief kreiran; `false` ako slug ne postoji
 
@@ -260,50 +276,53 @@ import { briefs } from "@/features/briefs/schema";
 import { createIntakeBrief } from "@/features/intake/create-intake-brief";
 import type { IntakeInput } from "@/features/intake/schema";
 
-describe.skipIf(!process.env.DATABASE_URL)("createIntakeBrief (integration)", () => {
-  const db = getDb();
-  const slug = "intake-itest-" + process.pid;
-  let orgId = "";
+describe.skipIf(!process.env.DATABASE_URL)(
+  "createIntakeBrief (integration)",
+  () => {
+    const db = getDb();
+    const slug = "intake-itest-" + process.pid;
+    let orgId = "";
 
-  const input: IntakeInput = {
-    clientName: "Marko",
-    clientEmail: "marko@primer.rs",
-    rawRequest: "- Logo\n- Vizit karta",
-    deadline: "kraj avgusta",
-    budget: null,
-  };
+    const input: IntakeInput = {
+      clientName: "Marko",
+      clientEmail: "marko@primer.rs",
+      rawRequest: "- Logo\n- Vizit karta",
+      deadline: "kraj avgusta",
+      budget: null,
+    };
 
-  beforeAll(async () => {
-    const [o] = await db
-      .insert(orgs)
-      .values({ name: "Intake Test", slug })
-      .returning({ id: orgs.id });
-    if (!o) throw new Error("seed org failed");
-    orgId = o.id;
-  });
+    beforeAll(async () => {
+      const [o] = await db
+        .insert(orgs)
+        .values({ name: "Intake Test", slug })
+        .returning({ id: orgs.id });
+      if (!o) throw new Error("seed org failed");
+      orgId = o.id;
+    });
 
-  afterAll(async () => {
-    await db.delete(orgs).where(eq(orgs.id, orgId));
-  });
+    afterAll(async () => {
+      await db.delete(orgs).where(eq(orgs.id, orgId));
+    });
 
-  it("kreira strukturiran brief za postojeći slug", async () => {
-    expect(await createIntakeBrief(slug, input)).toBe(true);
-    const [b] = await db
-      .select()
-      .from(briefs)
-      .where(eq(briefs.orgId, orgId))
-      .orderBy(desc(briefs.createdAt))
-      .limit(1);
-    expect(b?.clientName).toBe("Marko");
-    expect(b?.status).toBe("new");
-    expect(b?.structured).not.toBeNull();
-    expect(b?.structured?.deliverables.length).toBeGreaterThan(0);
-  });
+    it("kreira strukturiran brief za postojeći slug", async () => {
+      expect(await createIntakeBrief(slug, input)).toBe(true);
+      const [b] = await db
+        .select()
+        .from(briefs)
+        .where(eq(briefs.orgId, orgId))
+        .orderBy(desc(briefs.createdAt))
+        .limit(1);
+      expect(b?.clientName).toBe("Marko");
+      expect(b?.status).toBe("new");
+      expect(b?.structured).not.toBeNull();
+      expect(b?.structured?.deliverables.length).toBeGreaterThan(0);
+    });
 
-  it("vraća false za nepostojeći slug (ništa ne kreira)", async () => {
-    expect(await createIntakeBrief("nema-slug-xyz", input)).toBe(false);
-  });
-});
+    it("vraća false za nepostojeći slug (ništa ne kreira)", async () => {
+      expect(await createIntakeBrief("nema-slug-xyz", input)).toBe(false);
+    });
+  },
+);
 ```
 
 - [ ] **Step 2: Pokreni — mora da padne**
@@ -370,11 +389,13 @@ git commit -m "feat(intake): createIntakeBrief (org by slug + stub structure)"
 ### Task 4: Ruta `/b/[slug]` — page + forma + server action
 
 **Files:**
+
 - Create: `src/app/b/[slug]/actions.ts`
 - Create: `src/app/b/[slug]/intake-form.tsx`
 - Create: `src/app/b/[slug]/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `getOrgBySlug` (Task 1), `intakeSchema`/`honeypotTripped` (Task 2), `createIntakeBrief` (Task 3)
 - Produces: javna ruta `/b/[slug]`; server akcija `submitIntakeAction`
 
@@ -454,7 +475,12 @@ export function IntakeForm({ slug }: { slug: string }) {
   return (
     <form action={formAction} className="mt-6 space-y-3">
       <Input name="clientName" placeholder="Tvoje ime" autoComplete="name" />
-      <Input name="clientEmail" type="email" placeholder="Email" autoComplete="email" />
+      <Input
+        name="clientEmail"
+        type="email"
+        placeholder="Email"
+        autoComplete="email"
+      />
       <textarea
         name="rawRequest"
         placeholder="Opiši posao: šta ti treba, obim, rok, budžet…"

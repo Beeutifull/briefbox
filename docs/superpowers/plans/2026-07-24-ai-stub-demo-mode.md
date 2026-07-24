@@ -22,11 +22,13 @@
 ### Task 1: `stubStructuredBrief` — deterministička čista funkcija
 
 **Files:**
+
 - Modify: `src/features/briefs/schema.ts` (dodaj `StructureBriefInput` tip pored `StructuredBrief`)
 - Create: `src/features/briefs/stub-structured-brief.ts`
 - Test: `src/features/briefs/stub-structured-brief.test.ts`
 
 **Interfaces:**
+
 - Consumes: `StructuredBrief` (postoji u `src/features/briefs/schema.ts`)
 - Produces:
   - `type StructureBriefInput = { clientName: string; rawRequest: string; deadline?: string | null; budget?: string | null }`
@@ -137,12 +139,15 @@ import type {
  * AI poziva. Koristi se kad je AI_MODE=stub (default), pa demo/review ne
  * troši tokene. Nikad ne baca: uvek vrati validan StructuredBrief.
  */
-export function stubStructuredBrief(input: StructureBriefInput): StructuredBrief {
+export function stubStructuredBrief(
+  input: StructureBriefInput,
+): StructuredBrief {
   const raw = input.rawRequest.trim();
 
   // scope = prva rečenica (do . ! ? ili novog reda), fallback ako je prazno
   const firstSentence = raw.split(/(?<=[.!?])\s+|\n+/)[0]?.trim() ?? "";
-  const scope = firstSentence.length > 0 ? firstSentence : "Opis posla nije unet.";
+  const scope =
+    firstSentence.length > 0 ? firstSentence : "Opis posla nije unet.";
 
   // deliverables = očišćene stavke iz nabrajanja/redova; fallback na scope
   const items = raw
@@ -195,11 +200,13 @@ git commit -m "feat(briefs): deterministic stubStructuredBrief (zero-token AI st
 ### Task 2: `aiMode()` — generični env prekidač
 
 **Files:**
+
 - Create: `src/lib/ai/mode.ts`
 - Test: `src/lib/ai/mode.test.ts`
 - Modify: `.env.example` (dodaj `AI_MODE`)
 
 **Interfaces:**
+
 - Consumes: `process.env.AI_MODE`
 - Produces:
   - `type AiMode = "stub" | "live"`
@@ -265,7 +272,9 @@ export function aiMode(): AiMode {
   const value = process.env.AI_MODE;
   if (value === undefined || value === "" || value === "stub") return "stub";
   if (value === "live") return "live";
-  throw new Error(`Nevalidan AI_MODE: "${value}" (očekivano "stub" ili "live")`);
+  throw new Error(
+    `Nevalidan AI_MODE: "${value}" (očekivano "stub" ili "live")`,
+  );
 }
 ```
 
@@ -303,10 +312,12 @@ git commit -m "feat(ai): aiMode env switch (default stub) + .env.example"
 ### Task 3: `structureBrief` — domenski router
 
 **Files:**
+
 - Create: `src/features/briefs/structure-brief.ts`
 - Test: `src/features/briefs/structure-brief.test.ts`
 
 **Interfaces:**
+
 - Consumes:
   - `aiMode` iz `@/lib/ai/mode` (Task 2)
   - `stubStructuredBrief`, `StructureBriefInput` iz `@/features/briefs/*` (Task 1)
@@ -386,7 +397,9 @@ export async function structureBrief(
   if (aiMode() === "stub") {
     return stubStructuredBrief(input);
   }
-  throw new Error("AI_MODE=live nije još implementiran (live wrapper — ink. 4).");
+  throw new Error(
+    "AI_MODE=live nije još implementiran (live wrapper — ink. 4).",
+  );
 }
 ```
 

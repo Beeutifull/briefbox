@@ -23,10 +23,12 @@
 ### Task 1: shadcn/ui + lucide setup
 
 **Files:**
+
 - Modify: `package.json` (nove dev/runtime deps), `src/app/globals.css`, `components.json` (Create)
 - Create: `src/components/ui/button.tsx`, `src/components/ui/input.tsx`, `src/components/ui/card.tsx`, `src/components/ui/badge.tsx`, `src/lib/utils.ts`
 
 **Interfaces:**
+
 - Produces: `cn(...)` iz `@/lib/utils`; komponente `Button`, `Input`, `Card`/`CardHeader`/`CardContent`, `Badge` iz `@/components/ui/*`.
 
 - [ ] **Step 1: Inicijalizuj shadcn (Tailwind v4)**
@@ -57,10 +59,12 @@ git commit -m "chore(ui): init shadcn/ui + lucide app-shell primitives"
 ### Task 2: `slugify` — čista funkcija (TDD)
 
 **Files:**
+
 - Create: `src/lib/slug.ts`
 - Test: `src/lib/slug.test.ts`
 
 **Interfaces:**
+
 - Produces: `slugify(input: string): string` — kebab-case, ASCII, bez vodećih/pratećih crtica; prazan ulaz → `"studio"`.
 
 - [ ] **Step 1: Napiši padajući test**
@@ -126,10 +130,12 @@ git commit -m "feat(lib): slugify pure helper with tests"
 ### Task 3: `resolveUniqueSlug` — čista funkcija (TDD)
 
 **Files:**
+
 - Create: `src/lib/unique-slug.ts`
 - Test: `src/lib/unique-slug.test.ts`
 
 **Interfaces:**
+
 - Consumes: ništa (prima injektovan `exists` checker, pa je testabilno bez DB-a).
 - Produces: `resolveUniqueSlug(base: string, exists: (candidate: string) => Promise<boolean>): Promise<string>` — vraća `base` ako je slobodan, inače `base-2`, `base-3`, ...
 
@@ -192,9 +198,11 @@ git commit -m "feat(lib): resolveUniqueSlug pure helper with tests"
 ### Task 4: `createOrgForUser` + `getOrgForUser` (DB transakcija, ručna verifikacija)
 
 **Files:**
+
 - Create: `src/lib/org.ts`
 
 **Interfaces:**
+
 - Consumes: `slugify` (`@/lib/slug`), `resolveUniqueSlug` (`@/lib/unique-slug`), `getDb` (`@/lib/db`), tabele `orgs`, `memberships`, `subscriptions` (`@/lib/db/schema`).
 - Produces:
   - `getOrgForUser(userId: string): Promise<{ id: string; name: string; slug: string } | null>`
@@ -276,9 +284,11 @@ git commit -m "feat(lib): createOrgForUser + getOrgForUser (org+membership+subsc
 ### Task 5: Onboarding (page + server action + gate)
 
 **Files:**
+
 - Create: `src/app/(app)/onboarding/page.tsx` (server), `src/app/(app)/onboarding/onboarding-form.tsx` (client), `src/app/(app)/onboarding/actions.ts`, `src/app/(app)/layout.tsx`
 
 **Interfaces:**
+
 - Consumes: `getAuth` (`@/lib/auth`), `getOrgForUser`/`createOrgForUser` (`@/lib/org`), `Button`/`Input` (`@/components/ui/*`).
 - Produces: ruta `/onboarding` (server komponenta koja sklanja usera sa org-om na `/dashboard`, inače renderuje `<OnboardingForm />`); session gate u `(app)/layout.tsx`.
 
@@ -411,10 +421,12 @@ git commit -m "feat(app): studio onboarding form + action + gate"
 ### Task 6: App shell nav + dashboard skeleton (empty state + share link)
 
 **Files:**
+
 - Modify: `src/app/(app)/dashboard/page.tsx`
 - Create: `src/app/(app)/dashboard/share-link.tsx` (client, copy-to-clipboard)
 
 **Interfaces:**
+
 - Consumes: `getAuth`, `getOrgForUser`, `getDb` + `briefs` (`@/features/briefs/schema`), `Card`/`Button`/`Badge`.
 - Produces: dashboard koji za org iz sesije prikazuje listu briefova (empty state ako nema), sa javnim linkom `/b/[slug]` i dugmetom za kopiranje.
 
@@ -529,4 +541,5 @@ git commit -m "feat(app): dashboard skeleton with empty state + public share lin
 `CLAUDE.md` i harness pravilo: commit tek kad vlasnik traži, i vlasnik čita svaki diff pre merge-a. Commit koraci gore su ritam; u izvršenju se pauzira na pregled diff-a, ne commit-uje automatski bez odobrenja.
 
 ## Ostaje van ovog inkrementa (sledeći inkrementi / connect faza)
+
 Brief detalj + statusi + arhiva (ink. 2), javni intake formular i upis (ink. 3), AI strukturiranje (ink. 4), plan gating + paywall (ink. 5), pravi eksterni ključevi + Sentry + Vercel deploy (connect faza).

@@ -78,8 +78,8 @@ ICP se **sam oglašava javno** — ne šalje se hladni mejl naslepo.
    umeš da rešiš → najtoplije hladno dopiranje koje postoji.
 2. **Sadržaj = motor i za kredibilitet i za lidove:** teardown serija „tipična
    AI-napravljena aplikacija ima ovih 5 opasnih rupa — evo ih zatvorenih". LinkedIn
-   + X (isti artefakt, dva pakovanja). Briefbox demo/Loom se reframuje iz „gle
-   kako brzo pravim" u **BEFORE/AFTER dokaz** te ekspertize.
+   - X (isti artefakt, dva pakovanja). Briefbox demo/Loom se reframuje iz „gle
+     kako brzo pravim" u **BEFORE/AFTER dokaz** te ekspertize.
 3. **Outbound (sekundarno, kasnije):** topli/ciljani, tek kad sadržaj zagreje.
    Stara mašina (500 foundera / hladni mejl / Instantly / Apollo) je sekundarna,
    ne vodeća.

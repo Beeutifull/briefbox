@@ -25,7 +25,9 @@ describe("runStructuredCompletion", () => {
     createMock.mockResolvedValue({
       content: [{ type: "tool_use", name: "t", input: { scope: "x" } }],
     });
-    await expect(runStructuredCompletion(params)).resolves.toEqual({ scope: "x" });
+    await expect(runStructuredCompletion(params)).resolves.toEqual({
+      scope: "x",
+    });
   });
 
   it("baca kad nema tool_use bloka", async () => {
@@ -39,9 +41,14 @@ describe("runStructuredCompletion", () => {
   });
 
   it("prosleđuje strict tool, forsiran tool_choice, thinking:disabled i timeout+maxRetries:0", async () => {
-    createMock.mockResolvedValue({ content: [{ type: "tool_use", name: "t", input: { scope: "x" } }] });
+    createMock.mockResolvedValue({
+      content: [{ type: "tool_use", name: "t", input: { scope: "x" } }],
+    });
     await runStructuredCompletion(params);
-    const [body, opts] = createMock.mock.calls[0] as [Record<string, unknown>, Record<string, unknown>];
+    const [body, opts] = createMock.mock.calls[0] as [
+      Record<string, unknown>,
+      Record<string, unknown>,
+    ];
     const [tool] = body.tools as Array<{ strict: boolean }>;
     expect(body.model).toBe(params.model);
     expect(tool?.strict).toBe(true);

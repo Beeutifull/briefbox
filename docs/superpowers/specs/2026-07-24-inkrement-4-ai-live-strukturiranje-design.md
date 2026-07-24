@@ -53,6 +53,7 @@ runStructuredCompletion(params: {
 
 `StructuredBrief` je trenutno samo TS tip (schema.ts). Dodajemo Zod šemu
 (`structuredBriefSchema`) koja:
+
 - validira AI izlaz pre nego što se tretira kao `StructuredBrief`,
 - služi kao izvor `inputSchema` (JSON schema) za tool (npr. preko `zod-to-json-schema`
   ili ručno definisan JSON schema objekat — odluka u planu).
@@ -97,7 +98,7 @@ updateBriefStructured(briefId: string, orgId: string, structured: StructuredBrie
 - Server akcija `restructureBriefAction(briefId)` (u `dashboard/[id]/actions.ts`):
   org iz sesije → `getBriefForOrg(briefId, org.id)` (autorizacija; null → ne radi
   ništa) → `structured = await structureBrief({ clientName, rawRequest, deadline,
-  budget iz briefa })` → `updateBriefStructured(briefId, org.id, structured)` →
+budget iz briefa })` → `updateBriefStructured(briefId, org.id, structured)` →
   `revalidatePath`.
 - Dugme na detalj stranici (form + bind briefId), pored postojećih akcija.
 - U live modu → prava AI struktura (before/after); u stub modu → stub (bezopasno,

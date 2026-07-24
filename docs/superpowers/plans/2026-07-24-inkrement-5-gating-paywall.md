@@ -24,10 +24,12 @@
 ### Task 1: Plan lookup + demo upgrade (lib/billing/plan.ts)
 
 **Files:**
+
 - Create: `src/lib/billing/plan.ts`
 - Create: `src/lib/billing/plan.integration.test.ts`
 
 **Interfaces:**
+
 - Consumes: `getDb` (`@/lib/db`), `subscriptions`, `plan` enum (`@/lib/db/schema`)
 - Produces:
   - `type Plan = (typeof plan.enumValues)[number]` (`"free" | "pro"`)
@@ -141,11 +143,13 @@ git commit -m "feat(billing): getSubscriptionPlan + setPlan (demo-upgrade stub)"
 ### Task 2: Gating logika (features/briefs/gating.ts)
 
 **Files:**
+
 - Create: `src/features/briefs/gating.ts`
 - Test: `src/features/briefs/gating.test.ts` (čista, CI-safe)
 - Test: `src/features/briefs/gating.integration.test.ts`
 
 **Interfaces:**
+
 - Consumes: `Plan`, `getSubscriptionPlan` (`@/lib/billing/plan`); `getDb`, `briefs`
 - Produces:
   - `FREE_MONTHLY_LIMIT = 5`
@@ -336,10 +340,12 @@ git commit -m "feat(briefs): monthly-limit gating (lockedBriefIds pure + getLock
 ### Task 3: Demo-upgrade akcija + paywall na detalju
 
 **Files:**
+
 - Create: `src/app/(app)/dashboard/actions.ts`
 - Modify: `src/app/(app)/dashboard/[id]/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `setPlan` (`@/lib/billing/plan`), `getLockInfo` (`@/features/briefs/gating`), `getAuth`, `getOrgForUser`, `getBriefForOrg`
 - Produces: `upgradeToProAction()`; paywall render na zaključanom briefu
 
@@ -387,22 +393,24 @@ const isLocked = lockedIds.has(brief.id);
 Zameni telo koje prikazuje sirovo/strukturirano + akcije tako da, kada `isLocked`, prikaže paywall (i preskoči prikaz sadržaja/akcija). Paywall blok (umesto grid-a i akcija):
 
 ```tsx
-{isLocked ? (
-  <section className="mt-6 rounded-lg border p-8 text-center">
-    <h2 className="text-lg font-semibold">Zahtev je preko free limita</h2>
-    <p className="mt-2 text-sm text-muted-foreground">
-      Dostigao si 5 zahteva ovog meseca. Pređi na Pro da otvoriš ovaj i sve
-      buduće zahteve — neograničeno.
-    </p>
-    <form action={upgradeToProAction} className="mt-4">
-      <Button type="submit">Upgrade na Pro</Button>
-    </form>
-  </section>
-) : (
-  <>
-    {/* postojeći „Sirovo vs strukturirano" grid + Akcije blok ostaju ovde */}
-  </>
-)}
+{
+  isLocked ? (
+    <section className="mt-6 rounded-lg border p-8 text-center">
+      <h2 className="text-lg font-semibold">Zahtev je preko free limita</h2>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Dostigao si 5 zahteva ovog meseca. Pređi na Pro da otvoriš ovaj i sve
+        buduće zahteve — neograničeno.
+      </p>
+      <form action={upgradeToProAction} className="mt-4">
+        <Button type="submit">Upgrade na Pro</Button>
+      </form>
+    </section>
+  ) : (
+    <>
+      {/* postojeći „Sirovo vs strukturirano" grid + Akcije blok ostaju ovde */}
+    </>
+  );
+}
 ```
 
 (Header sa imenom klijenta + status badge + „Nazad na listu" ostaju iznad, uvek vidljivi. Zadrži postojeći `dynamic = "force-dynamic"`.)
@@ -424,9 +432,11 @@ git commit -m "feat(app): paywall on locked brief detail + demo upgradeToPro act
 ### Task 4: Lista — lokot + paywall banner
 
 **Files:**
+
 - Modify: `src/app/(app)/dashboard/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `getLockInfo` (`@/features/briefs/gating`), `upgradeToProAction` (`./actions`), `Lock` (lucide-react), `Button`
 - Produces: lokot uz zaključane stavke; paywall banner kad ima zaključanih
 
@@ -450,18 +460,20 @@ const { lockedIds } = await getLockInfo(org.id);
 Iznad liste (posle Aktivni/Arhiva toggle-a), dodaj banner kad ima zaključanih:
 
 ```tsx
-{lockedIds.size > 0 ? (
-  <div className="mt-4 flex items-center justify-between rounded-lg border border-amber-300 bg-amber-50 p-4">
-    <p className="text-sm">
-      {lockedIds.size} zahteva zaključano ovog meseca (free limit: 5).
-    </p>
-    <form action={upgradeToProAction}>
-      <Button type="submit" size="sm">
-        Upgrade na Pro
-      </Button>
-    </form>
-  </div>
-) : null}
+{
+  lockedIds.size > 0 ? (
+    <div className="mt-4 flex items-center justify-between rounded-lg border border-amber-300 bg-amber-50 p-4">
+      <p className="text-sm">
+        {lockedIds.size} zahteva zaključano ovog meseca (free limit: 5).
+      </p>
+      <form action={upgradeToProAction}>
+        <Button type="submit" size="sm">
+          Upgrade na Pro
+        </Button>
+      </form>
+    </div>
+  ) : null;
+}
 ```
 
 U render stavke liste, dodaj lokot kad je zaključana. Zameni badge deo stavke:
@@ -494,9 +506,11 @@ git commit -m "feat(app): dashboard lock icons + paywall banner"
 ### Task 5: Seed — vidljiv paywall (7 briefova ovog meseca)
 
 **Files:**
+
 - Modify: `scripts/seed.ts`
 
 **Interfaces:**
+
 - Consumes: postojeći seed obrazac
 - Produces: demo nalog sa 7 briefova u tekućem mesecu (2 zaključana na free)
 

@@ -26,7 +26,12 @@ export function IntakeForm({ slug }: { slug: string }) {
   return (
     <form action={formAction} className="mt-6 space-y-3">
       <Input name="clientName" placeholder="Tvoje ime" autoComplete="name" />
-      <Input name="clientEmail" type="email" placeholder="Email" autoComplete="email" />
+      <Input
+        name="clientEmail"
+        type="email"
+        placeholder="Email"
+        autoComplete="email"
+      />
       <textarea
         name="rawRequest"
         placeholder="Opiši posao: šta ti treba, obim, rok, budžet…"

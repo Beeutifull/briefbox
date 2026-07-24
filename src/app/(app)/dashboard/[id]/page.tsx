@@ -8,7 +8,11 @@ import { BRIEF_STATUSES, statusLabel } from "@/features/briefs/status";
 import { getLockInfo } from "@/features/briefs/gating";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { restructureBriefAction, toggleArchiveAction, updateStatusAction } from "./actions";
+import {
+  restructureBriefAction,
+  toggleArchiveAction,
+  updateStatusAction,
+} from "./actions";
 import { upgradeToProAction } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -54,8 +58,8 @@ export default async function BriefDetailPage({
         <section className="mt-6 rounded-lg border p-8 text-center">
           <h2 className="text-lg font-semibold">Zahtev je preko free limita</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Dostigao si 5 zahteva ovog meseca. Pređi na Pro da otvoriš ovaj i sve
-            buduće zahteve — neograničeno.
+            Dostigao si 5 zahteva ovog meseca. Pređi na Pro da otvoriš ovaj i
+            sve buduće zahteve — neograničeno.
           </p>
           <form action={upgradeToProAction} className="mt-4">
             <Button type="submit">Upgrade na Pro</Button>
@@ -66,8 +70,12 @@ export default async function BriefDetailPage({
           {/* Sirovo vs strukturirano */}
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <section className="rounded-lg border p-4">
-              <h2 className="text-sm font-medium text-muted-foreground">Sirovo</h2>
-              <p className="mt-2 whitespace-pre-wrap text-sm">{brief.rawRequest}</p>
+              <h2 className="text-sm font-medium text-muted-foreground">
+                Sirovo
+              </h2>
+              <p className="mt-2 whitespace-pre-wrap text-sm">
+                {brief.rawRequest}
+              </p>
             </section>
             <section className="rounded-lg border p-4">
               <h2 className="text-sm font-medium text-muted-foreground">
@@ -122,7 +130,10 @@ export default async function BriefDetailPage({
 
           {/* Akcije */}
           <div className="mt-6 flex flex-wrap items-end gap-4">
-            <form action={updateStatusAction.bind(null, brief.id)} className="flex items-end gap-2">
+            <form
+              action={updateStatusAction.bind(null, brief.id)}
+              className="flex items-end gap-2"
+            >
               <label className="text-sm">
                 Status
                 <select
@@ -142,7 +153,9 @@ export default async function BriefDetailPage({
               </Button>
             </form>
 
-            <form action={toggleArchiveAction.bind(null, brief.id, !isArchived)}>
+            <form
+              action={toggleArchiveAction.bind(null, brief.id, !isArchived)}
+            >
               <Button type="submit" variant="outline">
                 {isArchived ? "Vrati iz arhive" : "Arhiviraj"}
               </Button>

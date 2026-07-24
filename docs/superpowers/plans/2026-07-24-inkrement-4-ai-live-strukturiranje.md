@@ -25,11 +25,13 @@
 ### Task 1: `@anthropic-ai/sdk` + generičan wrapper `lib/ai/client.ts`
 
 **Files:**
+
 - Modify: `package.json` (+ `pnpm-lock.yaml`) — dodaj `@anthropic-ai/sdk`
 - Create: `src/lib/ai/client.ts`
 - Test: `src/lib/ai/client.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `runStructuredCompletion(params: { system: string; userPrompt: string; tool: { name: string; description: string; inputSchema: Record<string, unknown> }; model: string; timeoutMs: number; maxTokens?: number }): Promise<unknown>`
   - Vraća `tool_use.input` (`unknown`); baca na: API greška, timeout, ili izostanak `tool_use` bloka.
@@ -70,7 +72,9 @@ describe("runStructuredCompletion", () => {
     createMock.mockResolvedValue({
       content: [{ type: "tool_use", name: "t", input: { scope: "x" } }],
     });
-    await expect(runStructuredCompletion(params)).resolves.toEqual({ scope: "x" });
+    await expect(runStructuredCompletion(params)).resolves.toEqual({
+      scope: "x",
+    });
   });
 
   it("baca kad nema tool_use bloka", async () => {
@@ -114,7 +118,11 @@ function getClient(): Anthropic {
 export async function runStructuredCompletion(params: {
   system: string;
   userPrompt: string;
-  tool: { name: string; description: string; inputSchema: Record<string, unknown> };
+  tool: {
+    name: string;
+    description: string;
+    inputSchema: Record<string, unknown>;
+  };
   model: string;
   timeoutMs: number;
   maxTokens?: number;
@@ -167,10 +175,12 @@ git commit -m "feat(ai): generic Anthropic structured-output wrapper (strict too
 ### Task 2: StructuredBrief Zod šema + tool JSON schema (features/briefs, TDD)
 
 **Files:**
+
 - Create: `src/features/briefs/structured-brief-schema.ts`
 - Test: `src/features/briefs/structured-brief-schema.test.ts`
 
 **Interfaces:**
+
 - Consumes: `StructuredBrief` (`@/features/briefs/schema`), `zod`
 - Produces:
   - `structuredBriefSchema` (Zod) — validira AI izlaz; `z.infer` mora biti `StructuredBrief`
@@ -213,7 +223,11 @@ describe("structuredBriefSchema", () => {
   });
 
   it("prihvata null za deadline/budget", () => {
-    const out = structuredBriefSchema.safeParse({ ...valid, deadline: null, budget: null });
+    const out = structuredBriefSchema.safeParse({
+      ...valid,
+      deadline: null,
+      budget: null,
+    });
     expect(out.success).toBe(true);
   });
 });
@@ -261,11 +275,12 @@ export const structuredBriefSchema = z.object({
 });
 
 // Compile-time provera da Zod oblik === StructuredBrief (bez runtime efekta).
-type _Check = z.infer<typeof structuredBriefSchema> extends StructuredBrief
-  ? StructuredBrief extends z.infer<typeof structuredBriefSchema>
-    ? true
-    : never
-  : never;
+type _Check =
+  z.infer<typeof structuredBriefSchema> extends StructuredBrief
+    ? StructuredBrief extends z.infer<typeof structuredBriefSchema>
+      ? true
+      : never
+    : never;
 const _assert: _Check = true;
 void _assert;
 
@@ -330,10 +345,12 @@ git commit -m "feat(briefs): StructuredBrief Zod schema + strict tool schema"
 ### Task 3: `structureBrief` live grana + fallback (features/briefs)
 
 **Files:**
+
 - Modify: `src/features/briefs/structure-brief.ts`
 - Test: `src/features/briefs/structure-brief.test.ts` (dopuni postojeći)
 
 **Interfaces:**
+
 - Consumes: `runStructuredCompletion` (`@/lib/ai/client`), `structuredBriefSchema` + `STRUCTURED_BRIEF_TOOL` (Task 2), `stubStructuredBrief`, `aiMode`
 - Produces: `structureBrief` live grana (bez promene potpisa)
 
@@ -380,13 +397,17 @@ describe("structureBrief live grana", () => {
   it("fallback na stub kad AI poziv baci", async () => {
     process.env.AI_MODE = "live";
     runMock.mockRejectedValue(new Error("timeout"));
-    await expect(structureBrief(input)).resolves.toEqual(stubStructuredBrief(input));
+    await expect(structureBrief(input)).resolves.toEqual(
+      stubStructuredBrief(input),
+    );
   });
 
   it("fallback na stub kad je AI izlaz malformed", async () => {
     process.env.AI_MODE = "live";
     runMock.mockResolvedValue({ scope: "nema ostalo" });
-    await expect(structureBrief(input)).resolves.toEqual(stubStructuredBrief(input));
+    await expect(structureBrief(input)).resolves.toEqual(
+      stubStructuredBrief(input),
+    );
   });
 });
 ```
@@ -474,10 +495,12 @@ git commit -m "feat(briefs): live structureBrief via Claude Sonnet + stub fallba
 ### Task 4: `updateBriefStructured` mutacija (features/briefs/queries.ts)
 
 **Files:**
+
 - Modify: `src/features/briefs/queries.ts`
 - Test: `src/features/briefs/queries.integration.test.ts` (dopuni)
 
 **Interfaces:**
+
 - Consumes: `getDb`, `briefs`, `StructuredBrief`, postojeći `UUID_RE` guard obrazac
 - Produces: `updateBriefStructured(briefId: string, orgId: string, structured: StructuredBrief): Promise<boolean>`
 
@@ -549,10 +572,12 @@ git commit -m "feat(briefs): updateBriefStructured mutation (org-scoped)"
 ### Task 5: Dugme „Strukturiraj ponovo" + akcija (/dashboard/[id])
 
 **Files:**
+
 - Modify: `src/app/(app)/dashboard/[id]/actions.ts`
 - Modify: `src/app/(app)/dashboard/[id]/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `getBriefForOrg`, `updateBriefStructured` (Task 4), `structureBrief` (Task 3), postojeći `requireOrg`
 - Produces: server akcija `restructureBriefAction(briefId)`; dugme na detalju
 
@@ -561,7 +586,10 @@ git commit -m "feat(briefs): updateBriefStructured mutation (org-scoped)"
 U `src/app/(app)/dashboard/[id]/actions.ts` dodaj importe i akciju:
 
 ```ts
-import { getBriefForOrg, updateBriefStructured } from "@/features/briefs/queries";
+import {
+  getBriefForOrg,
+  updateBriefStructured,
+} from "@/features/briefs/queries";
 import { structureBrief } from "@/features/briefs/structure-brief";
 ```
 
@@ -589,7 +617,11 @@ export async function restructureBriefAction(briefId: string) {
 U `src/app/(app)/dashboard/[id]/page.tsx`, u blok „Akcije" (pored status forme i arhiva dugmeta), dodaj import i formu:
 
 ```tsx
-import { restructureBriefAction, toggleArchiveAction, updateStatusAction } from "./actions";
+import {
+  restructureBriefAction,
+  toggleArchiveAction,
+  updateStatusAction,
+} from "./actions";
 ```
 
 ```tsx

@@ -9,5 +9,7 @@ export function aiMode(): AiMode {
   const value = process.env.AI_MODE;
   if (value === undefined || value === "" || value === "stub") return "stub";
   if (value === "live") return "live";
-  throw new Error(`Nevalidan AI_MODE: "${value}" (očekivano "stub" ili "live")`);
+  throw new Error(
+    `Nevalidan AI_MODE: "${value}" (očekivano "stub" ili "live")`,
+  );
 }
