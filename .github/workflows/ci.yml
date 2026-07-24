@@ -11,9 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # pnpm verzija dolazi iz "packageManager" polja u package.json (jedan izvor
+      # istine; isti koji corepack koristi u Dockerfile-u). Ne specificirati je
+      # ovde takođe — dvostruka specifikacija ruši action-setup.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - uses: actions/setup-node@v4
         with:
