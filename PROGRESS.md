@@ -32,7 +32,14 @@
   (pad AI poziva ne obara app); updateBriefStructured (org-scoped); dugme "Strukturiraj ponovo" na detalju.
   Svi testovi mock-uju SDK (nula tokena); default AI_MODE=stub ostaje. Live opt-in za connect fazu.
   E2e smoke prošao. Merguje se u main + push.
-- Sledeće: ink. 5 (gating/paywall + AI predlog odgovora Pro-only) → connect faza (pravi ključevi + deploy + Loom);
+- INK. 5 GOTOV (sesija 9, SDD 5 taskova + final-review fix, review clean, 66 testova):
+  lib/billing/plan.ts (getSubscriptionPlan/setPlan demo stub); gating.ts (lockedBriefIds čista TDD +
+  getLockInfo) — free limit 5/mesec, 6.+ zaključani (lead sačuvan), Pro otključava; paywall na detalju +
+  lokot/banner na listi; upgradeToProAction (demo stub, org iz sesije); server-side lock enforce na svim
+  mutation akcijama (restructure gejtuje AI pre poziva). Seed 7 briefova (2 zaključana). E2e smoke prošao.
+  Pravi Stripe = connect faza (TODO connect na setPlan). Merguje se u main + push.
+- Sledeće: connect faza (pravi ključevi + deploy + Loom): Stripe Checkout/webhooks/portal, Upstash rate-limit,
+  Resend email, Anthropic live, Google OAuth, Vercel/Coolify deploy. + AI predlog odgovora (Pro-only) kad zatreba;
   paralelno: 8-nedeljni instrumentovan GTM plan (audit→fix, nedeljni signali, tačke odluke)
 - Otvoreno: shadcn base=`radix/nova` (potvrditi branding);
   RATE-LIMIT javnog intake-a izostavljen (honeypot jedina zaštita) — Must-fix pre javne ekspozicije (connect);
@@ -52,6 +59,17 @@
 - Sledeće: ...
 - Otvoreno: ...
 -->
+
+## [2026-07-24] Sesija 9
+
+- Urađeno: Ink. 5 plan gating + paywall (brainstorming → spec → plan → SDD 5 taskova + final-review fix).
+  getSubscriptionPlan/setPlan (demo-upgrade stub), lockedBriefIds (čista TDD, kritičan modul) + getLockInfo,
+  paywall na detalju (conditional render), lokot/banner na listi, upgradeToProAction, seed 7 briefova.
+  Free limit 5/mesec; 6.+ zaključani iza paywall-a; Pro otključava sve. Final review: mutation akcije nisu
+  proveravale lock server-side (paywall se zaobilazio, restructure trošio AI) → lock check u sve 3 akcije.
+  66/66 testova, e2e smoke. Mergovano u main + push.
+- Sledeće: connect faza (pravi ključevi + deploy + Loom).
+- Otvoreno: pravi Stripe (Checkout/webhooks/portal) = connect faza (TODO connect na setPlan). Repo je PNPM.
 
 ## [2026-07-24] Sesija 8
 
