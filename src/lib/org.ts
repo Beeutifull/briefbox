@@ -16,6 +16,18 @@ export async function getOrgForUser(
   return rows[0] ?? null;
 }
 
+/** Org po javnom slug-u (za /b/[slug]); null ako ne postoji. */
+export async function getOrgBySlug(
+  slug: string,
+): Promise<{ id: string; name: string; slug: string } | null> {
+  const rows = await getDb()
+    .select({ id: orgs.id, name: orgs.name, slug: orgs.slug })
+    .from(orgs)
+    .where(eq(orgs.slug, slug))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
 export async function createOrgForUser(params: {
   userId: string;
   name: string;
