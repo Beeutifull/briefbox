@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";
+import { AppHeader } from "./app-header";
 
 // Always per-user — never prerendered.
 export const dynamic = "force-dynamic";
@@ -16,5 +17,10 @@ export default async function AppLayout({
   const requestHeaders = await headers();
   const session = await getAuth().api.getSession({ headers: requestHeaders });
   if (!session) redirect("/login");
-  return children;
+  return (
+    <>
+      <AppHeader />
+      {children}
+    </>
+  );
 }

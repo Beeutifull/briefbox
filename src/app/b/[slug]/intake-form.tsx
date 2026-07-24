@@ -1,8 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { submitIntakeAction, type IntakeState } from "./actions";
 
 export function IntakeForm({ slug }: { slug: string }) {
@@ -14,10 +16,13 @@ export function IntakeForm({ slug }: { slug: string }) {
 
   if (state && "success" in state) {
     return (
-      <div className="mt-6 rounded-lg border p-6 text-center">
-        <p className="font-medium">Hvala — primili smo tvoj zahtev.</p>
+      <div className="mt-6 flex flex-col items-center rounded-2xl border border-border/60 bg-card px-6 py-12 text-center">
+        <span className="grid size-11 place-items-center rounded-full bg-status-accepted/10 text-status-accepted">
+          <Check className="size-5" />
+        </span>
+        <p className="mt-4 font-medium">Primili smo tvoj zahtev.</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Javićemo se uskoro.
+          Javićemo se uskoro na email koji si ostavio.
         </p>
       </div>
     );
@@ -25,24 +30,27 @@ export function IntakeForm({ slug }: { slug: string }) {
 
   return (
     <form action={formAction} className="mt-6 space-y-3">
-      <Input name="clientName" placeholder="Tvoje ime" autoComplete="name" />
-      <Input
-        name="clientEmail"
-        type="email"
-        placeholder="Email"
-        autoComplete="email"
-      />
-      <textarea
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Input name="clientName" placeholder="Tvoje ime" autoComplete="name" />
+        <Input
+          name="clientEmail"
+          type="email"
+          placeholder="Email"
+          autoComplete="email"
+        />
+      </div>
+      <Textarea
         name="rawRequest"
-        placeholder="Opiši posao: šta ti treba, obim, rok, budžet…"
+        placeholder="Opiši posao svojim rečima: šta ti treba, obim, rok, budžet…"
         rows={6}
-        className="w-full rounded-md border px-3 py-2 text-sm"
       />
-      <Input name="deadline" placeholder="Rok (opciono)" />
-      <Input name="budget" placeholder="Budžet (opciono)" />
-      {/* Honeypot: skriveno od ljudi, botovi ga popunjavaju.
-          Nestandardan naziv (ne "company"/"organization") da autofill
-          menadžeri slučajno ne popune polje legitimnom korisniku. */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Input name="deadline" placeholder="Rok (opciono)" />
+        <Input name="budget" placeholder="Budžet (opciono)" />
+      </div>
+      {/* Honeypot: skriveno od ljudi, botovi ga popunjavaju. Nestandardan
+          naziv (ne "company"/"organization") da autofill menadžeri slučajno
+          ne popune polje legitimnom korisniku. */}
       <input
         name="hp_field"
         tabIndex={-1}
@@ -51,11 +59,11 @@ export function IntakeForm({ slug }: { slug: string }) {
         className="absolute left-[-9999px] h-0 w-0 opacity-0"
       />
       {state && "error" in state ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {state.error}
         </p>
       ) : null}
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" disabled={pending} className="h-10 w-full">
         {pending ? "Šaljem…" : "Pošalji zahtev"}
       </Button>
     </form>
