@@ -61,4 +61,45 @@ describe("stubStructuredBrief", () => {
     expect(out.scope.length).toBeGreaterThan(0);
     expect(out.deliverables.length).toBeGreaterThan(0);
   });
+
+  it("čuva sadržajni broj u deliverable (3 banera)", () => {
+    const out = stubStructuredBrief({
+      ...base,
+      rawRequest: "- 3 banera\n- Logo",
+    });
+    expect(out.deliverables).toEqual(["3 banera", "Logo"]);
+  });
+
+  it("čuva sadržajni broj sa slovom u deliverable (3D vizuelizacija)", () => {
+    const out = stubStructuredBrief({
+      ...base,
+      rawRequest: "- 3D vizuelizacija\n- Logo",
+    });
+    expect(out.deliverables).toEqual(["3D vizuelizacija", "Logo"]);
+  });
+
+  it("skida numerisani (ordered) list marker", () => {
+    const out = stubStructuredBrief({
+      ...base,
+      rawRequest: "1. Logo\n2. Vizit karta",
+    });
+    expect(out.deliverables).toEqual(["Logo", "Vizit karta"]);
+  });
+
+  it("scope skida list-marker sa prvog reda", () => {
+    const out = stubStructuredBrief({
+      ...base,
+      rawRequest: "- Logo\n- Vizit karta",
+    });
+    expect(out.scope).toBe("Logo");
+  });
+
+  it("prazan deadline string se čuva kao null i otvara pitanje o roku", () => {
+    const out = stubStructuredBrief({
+      ...base,
+      deadline: "",
+    });
+    expect(out.deadline).toBeNull();
+    expect(out.openQuestions).toContain("Koji je željeni rok?");
+  });
 });
