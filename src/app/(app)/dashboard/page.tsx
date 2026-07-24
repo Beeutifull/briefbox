@@ -2,14 +2,18 @@ import { and, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { getAuth } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { getOrgForUser } from "@/lib/org";
 import { briefs } from "@/features/briefs/schema";
 import { statusLabel } from "@/features/briefs/status";
+import { getLockInfo } from "@/features/briefs/gating";
 import { SignOutButton } from "./sign-out-button";
 import { ShareLink } from "./share-link";
+import { upgradeToProAction } from "./actions";
 
 // Always per-user — never prerendered.
 export const dynamic = "force-dynamic";
@@ -28,6 +32,8 @@ export default async function DashboardPage({
 
   const org = await getOrgForUser(session.user.id);
   if (!org) redirect("/onboarding");
+
+  const { lockedIds } = await getLockInfo(org.id);
 
   const { archived } = await searchParams;
   const showArchived = archived === "1";
@@ -71,6 +77,19 @@ export default async function DashboardPage({
         </Link>
       </div>
 
+      {lockedIds.size > 0 ? (
+        <div className="mt-4 flex items-center justify-between rounded-lg border border-amber-300 bg-amber-50 p-4">
+          <p className="text-sm">
+            {lockedIds.size} zahteva zaključano ovog meseca (free limit: 5).
+          </p>
+          <form action={upgradeToProAction}>
+            <Button type="submit" size="sm">
+              Upgrade na Pro
+            </Button>
+          </form>
+        </div>
+      ) : null}
+
       {rows.length === 0 ? (
         <div className="mt-10 rounded-lg border border-dashed p-10 text-center">
           <p className="font-medium">
@@ -91,7 +110,15 @@ export default async function DashboardPage({
                 className="flex items-center justify-between rounded border p-3 hover:bg-accent"
               >
                 <span>{b.clientName}</span>
-                <Badge>{statusLabel(b.status)}</Badge>
+                <span className="flex items-center gap-2">
+                  {lockedIds.has(b.id) ? (
+                    <Lock
+                      className="h-4 w-4 text-muted-foreground"
+                      aria-label="Zaključano"
+                    />
+                  ) : null}
+                  <Badge>{statusLabel(b.status)}</Badge>
+                </span>
               </Link>
             </li>
           ))}
