@@ -60,6 +60,17 @@
 - Otvoreno: ...
 -->
 
+## [2026-07-25] Sesija 10
+
+- Urađeno: CI popravljen i zelen; deploy na Coolify/Hetzner (Docker standalone + auto-migracije),
+  app LIVE na `uwju77qsk1sv33maplrv1360.46.224.108.82.sslip.io` (stub mod, nula spoljnih ključeva).
+  Product-grade dark SaaS redizajn SVIH stranica (Linear/Vercel, amber akcent, mono sirov vs
+  strukturiran brief kao signature) + realan seed (8 haotičnih zahteva sa ručnim strukturama →
+  before/after pokazuje AI vrednost). PR #1 → main (CI zelen). Prod re-seed-ovan (PG privremeno
+  izložen pa zatvoren). Sve kapije zelene lokalno i na CI.
+- Sledeće: HTTPS + pravi domen za Loom snimak; opciono live-AI toggle tokom snimanja; connect faza.
+- Otvoreno: Coolify API token je jednokratan — VLASNIK DA GA REVOKUJE. Deploy nema HTTPS (sslip.io http).
+
 ## [2026-07-24] Sesija 9
 
 - Urađeno: Ink. 5 plan gating + paywall (brainstorming → spec → plan → SDD 5 taskova + final-review fix).
