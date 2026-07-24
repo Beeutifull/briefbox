@@ -18,6 +18,13 @@ const eslintConfig = defineConfig([
       "prefer-const": "error",
     },
   },
+  {
+    // CLI scripts (e.g. seed) legitimately print progress/output to stdout.
+    files: ["scripts/**/*.ts"],
+    rules: {
+      "no-console": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
