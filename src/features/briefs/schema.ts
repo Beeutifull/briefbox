@@ -28,6 +28,14 @@ export type StructuredBrief = {
   sizeEstimate: "S" | "M" | "L";
 };
 
+/** Ulaz za strukturiranje briefa (F2) — stub i live dele isti oblik. */
+export type StructureBriefInput = {
+  clientName: string;
+  rawRequest: string;
+  deadline?: string | null;
+  budget?: string | null;
+};
+
 export const briefs = pgTable(
   "briefs",
   {
