@@ -60,6 +60,19 @@
 - Otvoreno: ...
 -->
 
+## [2026-07-25] Sesija 11
+
+- Urađeno: REBRAND na stacked_ identitet + engleski (US tržište). Izvučeni brend
+  tokeni iz ~/Desktop/mvp-landing: near-black #050505, lime akcent #52d827, Switzer
+  (self-hosted woff2) + JetBrains Mono. Wordmark BRIEFBOX_ (mono + lime `_`),
+  corner-bracket labeli, lime-gradijent CTA (variant="lime"). Sve stranice prevedene
+  na engleski (landing, auth, dashboard+detalj, intake, onboarding, header, statusi,
+  server poruke; datumi en-US). Seed: 8 američkih klijenata na engleskom sa ručnim
+  strukturama. PR #2 → main (CI zelen), Coolify redeploy, prod re-seed (PG izložen pa
+  zatvoren). Vizuelno verifikovano lokalno i na prod-u. Sve kapije zelene (66 testova).
+- Sledeće: HTTPS + pravi domen za Loom; connect faza (Stripe/Resend/Anthropic live/OAuth).
+- Otvoreno: Coolify API token — VLASNIK DA GA REVOKUJE. Deploy je HTTP (sslip.io).
+
 ## [2026-07-25] Sesija 10
 
 - Urađeno: CI popravljen i zelen; deploy na Coolify/Hetzner (Docker standalone + auto-migracije),
